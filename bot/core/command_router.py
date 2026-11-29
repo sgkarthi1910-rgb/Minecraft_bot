@@ -43,6 +43,21 @@ class CommandCatalog:
                 if target in self.by_name and alias not in self.by_name:
                     self.by_name[alias] = self.by_name[target]
 
+            if "afk" not in self.by_name:
+                self.by_name["afk"] = {
+                    "id": 999,
+                    "name": "afk",
+                    "category": "Community",
+                    "description": "Set your AFK status with an optional custom message",
+                    "arguments": "[message]",
+                    "example": "$afk Eating lunch, back in 20 mins",
+                    "authority": "Regular Members",
+                    "discord_permissions": [],
+                    "confirmation_required": False,
+                    "enabled": True,
+                    "module": "cogs.community"
+                }
+
     def search(self, query: str, limit: int = 25) -> List[Dict[str, Any]]:
         q = query.strip().lower()
         if not q:

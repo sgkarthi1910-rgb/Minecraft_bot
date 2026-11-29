@@ -44,6 +44,13 @@ class PermissionManager:
         target = aliases.get(cmd)
         if target and target in self.matrix:
             return self.matrix[target]
+        if cmd == "afk":
+            return {
+                "category": "Community",
+                "authority": "Regular Members",
+                "discord_permissions": [],
+                "confirmation_required": False
+            }
         return None
 
     async def check_permission(

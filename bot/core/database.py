@@ -506,6 +506,16 @@ class DatabaseManager:
                     left_count INTEGER DEFAULT 0,
                     PRIMARY KEY (guild_id, user_id)
                 );
+                """,
+                """
+                CREATE TABLE IF NOT EXISTS afk_users (
+                    guild_id TEXT,
+                    user_id TEXT,
+                    message TEXT,
+                    set_at TEXT,
+                    original_nick TEXT,
+                    PRIMARY KEY (guild_id, user_id)
+                );
                 """
             ]
 

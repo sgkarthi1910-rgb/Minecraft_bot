@@ -574,5 +574,121 @@ class Community(commands.Cog):
         if not await self._check(ctx, "mcquiz"): return
         await self.cmd_startquiz(ctx)
 
+    # AFK System: $afk <message>
+    @commands.command(name="afk")
+    async def cmd_afk(self, ctx: commands.Context, *, message: str = "AFK"):
+        """Set your AFK status with an optional custom message."""
+        if not await self._check(ctx, "afk"): return
+
+        clean_msg = message.strip() if message else "AFK"
+        if len(clean_msg) > 250:
+            clean_msg = clean_msg[:247] + "..."
+
+        now_iso = datetime.utcnow().isoformat()
+        original_nick = ctx.author.nick
+
+        await db.execute(
+            "INSERT OR REPLACE INTO afk_users (guild_id, user_id, message, set_at, original_nick) VALUES (?, ?, ?, ?, ?)",
+            (str(ctx.guild.id), str(ctx.author.id), clean_msg, now_iso, original_nick)
+        )
+
+        # Update nickname if bot has permission and target is not guild owner
+        try:
+            if ctx.guild.me.guild_permissions.manage_nicknames and ctx.author.id != ctx.guild.owner_id:
+                cur_name = ctx.author.display_name
+                if not cur_name.startswith("[AFK]"):
+                    new_nick = f"[AFK] {cur_name}"[:32]
+                    await ctx.author.edit(nick=new_nick)
+        except Exception:
+            pass
+
+        embed = discord.Embed(
+            description=f"💤 {ctx.author.mention} is now AFK: **{clean_msg}**",
+            color=discord.Color.blue()
+        )
+        await ctx.send(embed=embed)
+
+    @commands.Cog.listener()
+    async def on_message(self, message: discord.Message):
+        """Auto-remove AFK on return and notify members when mentioning an AFK user."""
+        if message.author.bot or not message.guild:
+            return
+
+        # 1. Check if the message author is returning from AFK
+        prefixes = ("$afk", "!afk", "/afk")
+        is_afk_command = any(message.content.lower().startswith(p) for p in prefixes)
+
+        if not is_afk_command:
+            afk_entry = await db.fetch_one(
+                "SELECT * FROM afk_users WHERE guild_id = ? AND user_id = ?",
+                (str(message.guild.id), str(message.author.id))
+            )
+            if afk_entry:
+                set_at_str = afk_entry.get("set_at")
+                should_remove = True
+                duration_str = ""
+                if set_at_str:
+                    try:
+                        set_at = datetime.fromisoformat(set_at_str)
+                        elapsed = datetime.utcnow() - set_at
+                        # Grace window of 3 seconds to avoid race conditions with setting AFK
+                        if elapsed.total_seconds() < 3:
+                            should_remove = False
+                        else:
+                            total_secs = int(elapsed.total_seconds())
+                            if total_secs < 60:
+                                duration_str = f"{total_secs}s"
+                            elif total_secs < 3600:
+                                duration_str = f"{total_secs // 60}m {total_secs % 60}s"
+                            else:
+                                hrs = total_secs // 3600
+                                mins = (total_secs % 3600) // 60
+                                duration_str = f"{hrs}h {mins}m"
+                    except Exception:
+                        pass
+
+                if should_remove:
+                    await db.execute(
+                        "DELETE FROM afk_users WHERE guild_id = ? AND user_id = ?",
+                        (str(message.guild.id), str(message.author.id))
+                    )
+
+                    # Revert nickname
+                    try:
+                        if message.guild.me.guild_permissions.manage_nicknames and message.author.id != message.guild.owner_id:
+                            orig = afk_entry.get("original_nick")
+                            await message.author.edit(nick=orig)
+                    except Exception:
+                        pass
+
+                    time_display = f" (You were AFK for **{duration_str}**)" if duration_str else ""
+                    await message.channel.send(
+                        f"👋 Welcome back {message.author.mention}! I removed your AFK status.{time_display}",
+                        delete_after=7
+                    )
+
+        # 2. Check if any mentioned users are currently AFK
+        if message.mentions:
+            mentioned_ids = {m.id for m in message.mentions if not m.bot and m.id != message.author.id}
+            for uid in mentioned_ids:
+                row = await db.fetch_one(
+                    "SELECT message, set_at FROM afk_users WHERE guild_id = ? AND user_id = ?",
+                    (str(message.guild.id), str(uid))
+                )
+                if row:
+                    member = message.guild.get_member(uid)
+                    name = member.display_name if member else "This user"
+                    time_ago = ""
+                    try:
+                        set_dt = datetime.fromisoformat(row["set_at"])
+                        time_ago = f" (<t:{int(set_dt.timestamp())}:R>)"
+                    except Exception:
+                        pass
+
+                    await message.channel.send(
+                        f"💤 **{name}** is currently AFK: {row['message']}{time_ago}",
+                        delete_after=10
+                    )
+
 async def setup(bot: commands.Bot):
     await bot.add_cog(Community(bot))
