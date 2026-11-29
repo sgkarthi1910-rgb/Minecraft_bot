@@ -84,6 +84,38 @@ class Owner(commands.Cog):
         except Exception as e:
             await ctx.send(f"❌ Failed to reload `{extension_name}`: {e}")
 
+    # 585b. gitpull
+    @commands.command(name="gitpull")
+    async def cmd_gitpull(self, ctx: commands.Context):
+        """Pull the latest commits from GitHub and hot-reload all cogs."""
+        if not await self._check(ctx, "extreload"): return
+        msg = await ctx.send("⏳ Fetching latest changes from GitHub (`origin/main`)...")
+        try:
+            proc = await asyncio.create_subprocess_exec(
+                "git", "pull", "origin", "main",
+                stdout=asyncio.subprocess.PIPE,
+                stderr=asyncio.subprocess.PIPE
+            )
+            stdout, stderr = await proc.communicate()
+            out = (stdout.decode(errors="replace").strip() or stderr.decode(errors="replace").strip())
+            if proc.returncode == 0:
+                reloaded = []
+                failed = []
+                for ext in list(self.bot.extensions.keys()):
+                    try:
+                        await self.bot.reload_extension(ext)
+                        reloaded.append(ext.split(".")[-1])
+                    except Exception as ex:
+                        failed.append(f"{ext.split('.')[-1]}: {ex}")
+                report = f"✅ **Git Pull Successful!**\n```\n{out[:400]}\n```\n🔄 **Hot-reloaded {len(reloaded)} extensions:** `{', '.join(reloaded)}`"
+                if failed:
+                    report += f"\n⚠️ **Failed reloads:** {', '.join(failed)}"
+                await msg.edit(content=report)
+            else:
+                await msg.edit(content=f"❌ **Git pull failed (exit code {proc.returncode}):**\n```\n{out[:400]}\n```")
+        except Exception as e:
+            await msg.edit(content=f"❌ Execution error: `{e}`")
+
     # 586. extlist
     @commands.command(name="extlist")
     async def cmd_extlist(self, ctx: commands.Context):
