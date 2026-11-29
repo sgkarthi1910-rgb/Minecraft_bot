@@ -1,0 +1,20 @@
+# Environment & secrets (CRITICAL: Never commit bot tokens!)
+.env
+*.env
+
+# SQLite Database & Backups
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Python cache & logs
+__pycache__/
+*.py[cod]
+*$py.class
+*.log
+logs/
+
+# Operating system files
+Thumbs.db
+.DS_Store

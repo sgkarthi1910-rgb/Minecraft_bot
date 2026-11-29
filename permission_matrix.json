@@ -1,0 +1,5596 @@
+{
+  "ban": {
+    "id": 1,
+    "category": "Moderation",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "ban_members"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "unban": {
+    "id": 2,
+    "category": "Moderation",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "ban_members"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "tempban": {
+    "id": 3,
+    "category": "Moderation",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "ban_members"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "softban": {
+    "id": 4,
+    "category": "Moderation",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "ban_members"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "massban": {
+    "id": 5,
+    "category": "Moderation",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "ban_members"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.moderation"
+  },
+  "kick": {
+    "id": 6,
+    "category": "Moderation",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "kick_members"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "masskick": {
+    "id": 7,
+    "category": "Moderation",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "kick_members"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.moderation"
+  },
+  "mute": {
+    "id": 8,
+    "category": "Moderation",
+    "authority": "Trial Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "unmute": {
+    "id": 9,
+    "category": "Moderation",
+    "authority": "Trial Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "tempmute": {
+    "id": 10,
+    "category": "Moderation",
+    "authority": "Trial Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "timeout": {
+    "id": 11,
+    "category": "Moderation",
+    "authority": "Trial Moderators",
+    "discord_permissions": [
+      "moderate_members"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "untimeout": {
+    "id": 12,
+    "category": "Moderation",
+    "authority": "Trial Moderators",
+    "discord_permissions": [
+      "moderate_members"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "warn": {
+    "id": 13,
+    "category": "Moderation",
+    "authority": "Trial Moderators",
+    "discord_permissions": [
+      "moderate_members"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "unwarn": {
+    "id": 14,
+    "category": "Moderation",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "moderate_members"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "warnings": {
+    "id": 15,
+    "category": "Moderation",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "moderate_members"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "clearwarns": {
+    "id": 16,
+    "category": "Moderation",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "moderate_members"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.moderation"
+  },
+  "editwarn": {
+    "id": 17,
+    "category": "Moderation",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "moderate_members"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "modlogs": {
+    "id": 18,
+    "category": "Moderation",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "case": {
+    "id": 19,
+    "category": "Moderation",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "reason": {
+    "id": 20,
+    "category": "Moderation",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "moderate_members"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "duration": {
+    "id": 21,
+    "category": "Moderation",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "moderate_members"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "purge": {
+    "id": 22,
+    "category": "Moderation",
+    "authority": "Trial Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "clear": {
+    "id": 23,
+    "category": "Moderation",
+    "authority": "Trial Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "clearbots": {
+    "id": 24,
+    "category": "Moderation",
+    "authority": "Trial Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "clearusers": {
+    "id": 25,
+    "category": "Moderation",
+    "authority": "Trial Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "clearimages": {
+    "id": 26,
+    "category": "Moderation",
+    "authority": "Trial Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "clearlinks": {
+    "id": 27,
+    "category": "Moderation",
+    "authority": "Trial Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "clearembeds": {
+    "id": 28,
+    "category": "Moderation",
+    "authority": "Trial Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "clearcontains": {
+    "id": 29,
+    "category": "Moderation",
+    "authority": "Trial Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "clearmentions": {
+    "id": 30,
+    "category": "Moderation",
+    "authority": "Trial Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "snipe": {
+    "id": 31,
+    "category": "Moderation",
+    "authority": "Trial Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "editsnipe": {
+    "id": 32,
+    "category": "Moderation",
+    "authority": "Trial Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "reactionsnipe": {
+    "id": 33,
+    "category": "Moderation",
+    "authority": "Trial Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "lock": {
+    "id": 34,
+    "category": "Moderation",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "unlock": {
+    "id": 35,
+    "category": "Moderation",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "lockall": {
+    "id": 36,
+    "category": "Moderation",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_channels",
+      "administrator"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.moderation"
+  },
+  "unlockall": {
+    "id": 37,
+    "category": "Moderation",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_channels",
+      "administrator"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.moderation"
+  },
+  "hide": {
+    "id": 38,
+    "category": "Moderation",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "unhide": {
+    "id": 39,
+    "category": "Moderation",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "hideall": {
+    "id": 40,
+    "category": "Moderation",
+    "authority": "Leaders",
+    "discord_permissions": [
+      "manage_channels",
+      "administrator"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.moderation"
+  },
+  "unhideall": {
+    "id": 41,
+    "category": "Moderation",
+    "authority": "Leaders",
+    "discord_permissions": [
+      "manage_channels",
+      "administrator"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.moderation"
+  },
+  "slowmode": {
+    "id": 42,
+    "category": "Moderation",
+    "authority": "Trial Moderators",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "nuke": {
+    "id": 43,
+    "category": "Moderation",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.moderation"
+  },
+  "nick": {
+    "id": 44,
+    "category": "Moderation",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "manage_nicknames"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "resetnick": {
+    "id": 45,
+    "category": "Moderation",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "manage_nicknames"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "massnick": {
+    "id": 46,
+    "category": "Moderation",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_nicknames"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.moderation"
+  },
+  "deafen": {
+    "id": 47,
+    "category": "Moderation",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "deafen_members"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "undeafen": {
+    "id": 48,
+    "category": "Moderation",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "deafen_members"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "vcmute": {
+    "id": 49,
+    "category": "Moderation",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "mute_members"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "vcunmute": {
+    "id": 50,
+    "category": "Moderation",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "mute_members"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "vckick": {
+    "id": 51,
+    "category": "Moderation",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "move_members"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "vcmove": {
+    "id": 52,
+    "category": "Moderation",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "move_members"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "vcmoveall": {
+    "id": 53,
+    "category": "Moderation",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "move_members"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "role": {
+    "id": 54,
+    "category": "Moderation",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "addrole": {
+    "id": 55,
+    "category": "Moderation",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "removerole": {
+    "id": 56,
+    "category": "Moderation",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "temprole": {
+    "id": 57,
+    "category": "Moderation",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "roleall": {
+    "id": 58,
+    "category": "Moderation",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_roles",
+      "administrator"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.moderation"
+  },
+  "rolebots": {
+    "id": 59,
+    "category": "Moderation",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.moderation"
+  },
+  "rolehumans": {
+    "id": 60,
+    "category": "Moderation",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.moderation"
+  },
+  "unroleall": {
+    "id": 61,
+    "category": "Moderation",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_roles",
+      "administrator"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.moderation"
+  },
+  "automod": {
+    "id": 62,
+    "category": "Moderation",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "antilink": {
+    "id": 63,
+    "category": "Moderation",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "antispam": {
+    "id": 64,
+    "category": "Moderation",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "antiraid": {
+    "id": 65,
+    "category": "Moderation",
+    "authority": "Leaders",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.moderation"
+  },
+  "antiinvite": {
+    "id": 66,
+    "category": "Moderation",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "anticaps": {
+    "id": 67,
+    "category": "Moderation",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "antiemoji": {
+    "id": 68,
+    "category": "Moderation",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "antimention": {
+    "id": 69,
+    "category": "Moderation",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "antighostping": {
+    "id": 70,
+    "category": "Moderation",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "antijoin": {
+    "id": 71,
+    "category": "Moderation",
+    "authority": "Leaders",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.moderation"
+  },
+  "antibot": {
+    "id": 72,
+    "category": "Moderation",
+    "authority": "Leaders",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.moderation"
+  },
+  "filter": {
+    "id": 73,
+    "category": "Moderation",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "addword": {
+    "id": 74,
+    "category": "Moderation",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "delword": {
+    "id": 75,
+    "category": "Moderation",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "wordlist": {
+    "id": 76,
+    "category": "Moderation",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "whitelist": {
+    "id": 77,
+    "category": "Moderation",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "blacklist": {
+    "id": 78,
+    "category": "Moderation",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "ignorechannel": {
+    "id": 79,
+    "category": "Moderation",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "ignorerole": {
+    "id": 80,
+    "category": "Moderation",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "verify": {
+    "id": 81,
+    "category": "Moderation",
+    "authority": "Trial Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "unverify": {
+    "id": 82,
+    "category": "Moderation",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "captcha": {
+    "id": 83,
+    "category": "Moderation",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "quarantine": {
+    "id": 84,
+    "category": "Moderation",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "unquarantine": {
+    "id": 85,
+    "category": "Moderation",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "freeze": {
+    "id": 86,
+    "category": "Moderation",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "unfreeze": {
+    "id": 87,
+    "category": "Moderation",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "jail": {
+    "id": 88,
+    "category": "Moderation",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "unjail": {
+    "id": 89,
+    "category": "Moderation",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "report": {
+    "id": 90,
+    "category": "Moderation",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "reports": {
+    "id": 91,
+    "category": "Moderation",
+    "authority": "Trial Moderators",
+    "discord_permissions": [
+      "moderate_members"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "resolve": {
+    "id": 92,
+    "category": "Moderation",
+    "authority": "Trial Moderators",
+    "discord_permissions": [
+      "moderate_members"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "appeal": {
+    "id": 93,
+    "category": "Moderation",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "banlist": {
+    "id": 94,
+    "category": "Moderation",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "ban_members"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "mutelist": {
+    "id": 95,
+    "category": "Moderation",
+    "authority": "Trial Moderators",
+    "discord_permissions": [
+      "moderate_members"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "strikes": {
+    "id": 96,
+    "category": "Moderation",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "moderate_members"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "setstrikes": {
+    "id": 97,
+    "category": "Moderation",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "moderate_members"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.moderation"
+  },
+  "panic": {
+    "id": 98,
+    "category": "Moderation",
+    "authority": "Leaders",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.moderation"
+  },
+  "lockdown": {
+    "id": 99,
+    "category": "Moderation",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.moderation"
+  },
+  "unlockdown": {
+    "id": 100,
+    "category": "Moderation",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.moderation"
+  },
+  "setup": {
+    "id": 101,
+    "category": "Administration",
+    "authority": "Leaders",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "config": {
+    "id": 102,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "settings": {
+    "id": 103,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "prefix": {
+    "id": 104,
+    "category": "Administration",
+    "authority": "Leaders",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "language": {
+    "id": 105,
+    "category": "Administration",
+    "authority": "Leaders",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "timezone": {
+    "id": 106,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "setwelcome": {
+    "id": 107,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "testwelcome": {
+    "id": 108,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "setleave": {
+    "id": 109,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "testleave": {
+    "id": 110,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "setboost": {
+    "id": 111,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "testboost": {
+    "id": 112,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "greetdm": {
+    "id": 113,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "autorole": {
+    "id": 114,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "botautorole": {
+    "id": 115,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "reactionrole": {
+    "id": 116,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "buttonrole": {
+    "id": 117,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "dropdownrole": {
+    "id": 118,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "selfrole": {
+    "id": 119,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "createrole": {
+    "id": 120,
+    "category": "Administration",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "deleterole": {
+    "id": 121,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.administration"
+  },
+  "editrole": {
+    "id": 122,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "rolecolor": {
+    "id": 123,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "roleicon": {
+    "id": 124,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "rolehoist": {
+    "id": 125,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "rolemention": {
+    "id": 126,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "createchannel": {
+    "id": 127,
+    "category": "Administration",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "deletechannel": {
+    "id": 128,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.administration"
+  },
+  "clonechannel": {
+    "id": 129,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "renamechannel": {
+    "id": 130,
+    "category": "Administration",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "settopic": {
+    "id": 131,
+    "category": "Administration",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "setnsfw": {
+    "id": 132,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "setlogs": {
+    "id": 133,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "messagelog": {
+    "id": 134,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "modlog": {
+    "id": 135,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "memberlog": {
+    "id": 136,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "rolelog": {
+    "id": 137,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "channellog": {
+    "id": 138,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "voicelog": {
+    "id": 139,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "serverlog": {
+    "id": 140,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "invitelog": {
+    "id": 141,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "ticketsetup": {
+    "id": 142,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild",
+      "manage_channels"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "ticketpanel": {
+    "id": 143,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "ticketopen": {
+    "id": 144,
+    "category": "Administration",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "ticketclose": {
+    "id": 145,
+    "category": "Administration",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "ticketdelete": {
+    "id": 146,
+    "category": "Administration",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.administration"
+  },
+  "ticketadd": {
+    "id": 147,
+    "category": "Administration",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "ticketremove": {
+    "id": 148,
+    "category": "Administration",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "ticketclaim": {
+    "id": 149,
+    "category": "Administration",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "ticketunclaim": {
+    "id": 150,
+    "category": "Administration",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "ticketrename": {
+    "id": 151,
+    "category": "Administration",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "transcript": {
+    "id": 152,
+    "category": "Administration",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "gcreate": {
+    "id": 153,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "gstart": {
+    "id": 154,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "gend": {
+    "id": 155,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "greroll": {
+    "id": 156,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "gcancel": {
+    "id": 157,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "glist": {
+    "id": 158,
+    "category": "Administration",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "gedit": {
+    "id": 159,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "starboard": {
+    "id": 160,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "starlimit": {
+    "id": 161,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "starchannel": {
+    "id": 162,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "suggest": {
+    "id": 163,
+    "category": "Administration",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "setsuggest": {
+    "id": 164,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "approve": {
+    "id": 165,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "deny": {
+    "id": 166,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "consider": {
+    "id": 167,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "autorespond": {
+    "id": 168,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "addtrigger": {
+    "id": 169,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "deltrigger": {
+    "id": 170,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "listtriggers": {
+    "id": 171,
+    "category": "Administration",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "autoreact": {
+    "id": 172,
+    "category": "Administration",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "sticky": {
+    "id": 173,
+    "category": "Administration",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "unsticky": {
+    "id": 174,
+    "category": "Administration",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "announce": {
+    "id": 175,
+    "category": "Administration",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "mention_everyone"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "embed": {
+    "id": 176,
+    "category": "Administration",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "editembed": {
+    "id": 177,
+    "category": "Administration",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "say": {
+    "id": 178,
+    "category": "Administration",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.administration"
+  },
+  "scheduleannounce": {
+    "id": 179,
+    "category": "Announcements",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "recurringannounce": {
+    "id": 180,
+    "category": "Announcements",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "cancelannounce": {
+    "id": 181,
+    "category": "Announcements",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "listannounces": {
+    "id": 182,
+    "category": "Announcements",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "editannounce": {
+    "id": 183,
+    "category": "Announcements",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "delannounce": {
+    "id": 184,
+    "category": "Announcements",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.announcements"
+  },
+  "maintannounce": {
+    "id": 185,
+    "category": "Announcements",
+    "authority": "Leaders",
+    "discord_permissions": [
+      "mention_everyone"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "emerannounce": {
+    "id": 186,
+    "category": "Announcements",
+    "authority": "Leaders",
+    "discord_permissions": [
+      "mention_everyone"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.announcements"
+  },
+  "previewannounce": {
+    "id": 187,
+    "category": "Announcements",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "crosspublish": {
+    "id": 188,
+    "category": "Announcements",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "templatecreate": {
+    "id": 189,
+    "category": "Announcements",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "templatedel": {
+    "id": 190,
+    "category": "Announcements",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "templatelist": {
+    "id": 191,
+    "category": "Announcements",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "templateapply": {
+    "id": 192,
+    "category": "Announcements",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "staffannounce": {
+    "id": 193,
+    "category": "Announcements",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "mcannounce": {
+    "id": 194,
+    "category": "Announcements",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "discordmcannounce": {
+    "id": 195,
+    "category": "Announcements",
+    "authority": "Leaders",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "announcehistory": {
+    "id": 196,
+    "category": "Announcements",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "announcestats": {
+    "id": 197,
+    "category": "Announcements",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "pollannounce": {
+    "id": 198,
+    "category": "Announcements",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "btnannounce": {
+    "id": 199,
+    "category": "Announcements",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "dropannounce": {
+    "id": 200,
+    "category": "Announcements",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "modalannounce": {
+    "id": 201,
+    "category": "Announcements",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "pinannounce": {
+    "id": 202,
+    "category": "Announcements",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "unpinannounce": {
+    "id": 203,
+    "category": "Announcements",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "alertannounce": {
+    "id": 204,
+    "category": "Announcements",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "mention_everyone"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "bannerannounce": {
+    "id": 205,
+    "category": "Announcements",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "draftannounce": {
+    "id": 206,
+    "category": "Announcements",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "listdrafts": {
+    "id": 207,
+    "category": "Announcements",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "deletedraft": {
+    "id": 208,
+    "category": "Announcements",
+    "authority": "Senior Moderators",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "publishdraft": {
+    "id": 209,
+    "category": "Announcements",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "delayedannounce": {
+    "id": 210,
+    "category": "Announcements",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "targetannounce": {
+    "id": 211,
+    "category": "Announcements",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "mention_everyone"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "roleannounce": {
+    "id": 212,
+    "category": "Announcements",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "rulesannounce": {
+    "id": 213,
+    "category": "Announcements",
+    "authority": "Leaders",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "updateannounce": {
+    "id": 214,
+    "category": "Announcements",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "patchannounce": {
+    "id": 215,
+    "category": "Announcements",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "eventannounce": {
+    "id": 216,
+    "category": "Announcements",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "tournamentannounce": {
+    "id": 217,
+    "category": "Announcements",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "storeannounce": {
+    "id": 218,
+    "category": "Announcements",
+    "authority": "Leaders",
+    "discord_permissions": [
+      "mention_everyone"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "streamannounce": {
+    "id": 219,
+    "category": "Announcements",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "socialannounce": {
+    "id": 220,
+    "category": "Announcements",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.announcements"
+  },
+  "ticketcategory": {
+    "id": 221,
+    "category": "Tickets",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketpriority": {
+    "id": 222,
+    "category": "Tickets",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketassign": {
+    "id": 223,
+    "category": "Tickets",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "tickettransfer": {
+    "id": 224,
+    "category": "Tickets",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketremind": {
+    "id": 225,
+    "category": "Tickets",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketautoclose": {
+    "id": 226,
+    "category": "Tickets",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketreopen": {
+    "id": 227,
+    "category": "Tickets",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketrate": {
+    "id": 228,
+    "category": "Tickets",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketfeedback": {
+    "id": 229,
+    "category": "Tickets",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketnote": {
+    "id": 230,
+    "category": "Tickets",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketdelnote": {
+    "id": 231,
+    "category": "Tickets",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketlistnotes": {
+    "id": 232,
+    "category": "Tickets",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "tickettag": {
+    "id": 233,
+    "category": "Tickets",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketdeltag": {
+    "id": 234,
+    "category": "Tickets",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketstats": {
+    "id": 235,
+    "category": "Tickets",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketperformance": {
+    "id": 236,
+    "category": "Tickets",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketexport": {
+    "id": 237,
+    "category": "Tickets",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketblacklist": {
+    "id": 238,
+    "category": "Tickets",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketunblacklist": {
+    "id": 239,
+    "category": "Tickets",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketpanelcustom": {
+    "id": 240,
+    "category": "Tickets",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketlimit": {
+    "id": 241,
+    "category": "Tickets",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketping": {
+    "id": 242,
+    "category": "Tickets",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketcategorylist": {
+    "id": 243,
+    "category": "Tickets",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketcategorydel": {
+    "id": 244,
+    "category": "Tickets",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketsetdept": {
+    "id": 245,
+    "category": "Tickets",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketescalate": {
+    "id": 246,
+    "category": "Tickets",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketdeescalate": {
+    "id": 247,
+    "category": "Tickets",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketlock": {
+    "id": 248,
+    "category": "Tickets",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketunlock": {
+    "id": 249,
+    "category": "Tickets",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketarchive": {
+    "id": 250,
+    "category": "Tickets",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketunarchive": {
+    "id": 251,
+    "category": "Tickets",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "tickettranscripts": {
+    "id": 252,
+    "category": "Tickets",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketsearch": {
+    "id": 253,
+    "category": "Tickets",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "tickettopic": {
+    "id": 254,
+    "category": "Tickets",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "manage_channels"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketduration": {
+    "id": 255,
+    "category": "Tickets",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketcanned": {
+    "id": 256,
+    "category": "Tickets",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "send_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketaddcanned": {
+    "id": 257,
+    "category": "Tickets",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketdelcanned": {
+    "id": 258,
+    "category": "Tickets",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketnotify": {
+    "id": 259,
+    "category": "Tickets",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.tickets"
+  },
+  "ticketreset": {
+    "id": 260,
+    "category": "Tickets",
+    "authority": "Leaders",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.tickets"
+  },
+  "play": {
+    "id": 261,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [
+      "speak",
+      "connect"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "pause": {
+    "id": 262,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "resume": {
+    "id": 263,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "skip": {
+    "id": 264,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "stop": {
+    "id": 265,
+    "category": "Music",
+    "authority": "Moderators",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "queue": {
+    "id": 266,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "nowplaying": {
+    "id": 267,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "volume": {
+    "id": 268,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "shuffle": {
+    "id": 269,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "loop": {
+    "id": 270,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "remove": {
+    "id": 271,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "clearqueue": {
+    "id": 272,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "seek": {
+    "id": 273,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "previous": {
+    "id": 274,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "autoplay": {
+    "id": 275,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "lyrics": {
+    "id": 276,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "filters": {
+    "id": 277,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "bassboost": {
+    "id": 278,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "nightcore": {
+    "id": 279,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "vaporwave": {
+    "id": 280,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "join": {
+    "id": 281,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [
+      "connect"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "disconnect": {
+    "id": 282,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "move": {
+    "id": 283,
+    "category": "Music",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "move_members"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "playlist": {
+    "id": 284,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "saveplaylist": {
+    "id": 285,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "loadplaylist": {
+    "id": 286,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "deleteplaylist": {
+    "id": 287,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "history": {
+    "id": 288,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "requester": {
+    "id": 289,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "playnext": {
+    "id": 290,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "queueposition": {
+    "id": 291,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "radio": {
+    "id": 292,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "speed": {
+    "id": 293,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "pitch": {
+    "id": 294,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "tremolo": {
+    "id": 295,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "karaoke": {
+    "id": 296,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "replay": {
+    "id": 297,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "skipto": {
+    "id": 298,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "forward": {
+    "id": 299,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "rewind": {
+    "id": 300,
+    "category": "Music",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.music"
+  },
+  "setwelcomeembed": {
+    "id": 301,
+    "category": "Member Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "setleaveembed": {
+    "id": 302,
+    "category": "Member Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "setwelcomeimage": {
+    "id": 303,
+    "category": "Member Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "setleaveimage": {
+    "id": 304,
+    "category": "Member Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "setwelcometitle": {
+    "id": 305,
+    "category": "Member Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "setleavetitle": {
+    "id": 306,
+    "category": "Member Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "setwelcomecolor": {
+    "id": 307,
+    "category": "Member Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "setleavecolor": {
+    "id": 308,
+    "category": "Member Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "milestonemsg": {
+    "id": 309,
+    "category": "Member Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "setmilestone": {
+    "id": 310,
+    "category": "Member Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "delmilestone": {
+    "id": 311,
+    "category": "Member Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "listmilestones": {
+    "id": 312,
+    "category": "Member Management",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "boostmsg": {
+    "id": 313,
+    "category": "Member Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "boostchannel": {
+    "id": 314,
+    "category": "Member Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "testboostmsg": {
+    "id": 315,
+    "category": "Member Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "invitetracker": {
+    "id": 316,
+    "category": "Member Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "memberinvites": {
+    "id": 317,
+    "category": "Member Management",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "topinviters": {
+    "id": 318,
+    "category": "Member Management",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "resetinvites": {
+    "id": 319,
+    "category": "Member Management",
+    "authority": "Leaders",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.welcome"
+  },
+  "joinhistory": {
+    "id": 320,
+    "category": "Member Management",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "memberprofile": {
+    "id": 321,
+    "category": "Member Management",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "memberstats": {
+    "id": 322,
+    "category": "Member Management",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "accountage": {
+    "id": 323,
+    "category": "Member Management",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "rejoindetect": {
+    "id": 324,
+    "category": "Member Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "setbirthday": {
+    "id": 325,
+    "category": "Member Management",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "delbirthday": {
+    "id": 326,
+    "category": "Member Management",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "checkbirthday": {
+    "id": 327,
+    "category": "Member Management",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "listbirthdays": {
+    "id": 328,
+    "category": "Member Management",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "birthdaychannel": {
+    "id": 329,
+    "category": "Member Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "memberverify": {
+    "id": 330,
+    "category": "Member Management",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "memberunverify": {
+    "id": 331,
+    "category": "Member Management",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "addmembernote": {
+    "id": 332,
+    "category": "Member Management",
+    "authority": "Trial Moderators",
+    "discord_permissions": [
+      "moderate_members"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "delmembernote": {
+    "id": 333,
+    "category": "Member Management",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "moderate_members"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "viewmembernotes": {
+    "id": 334,
+    "category": "Member Management",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "moderate_members"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "memberactivity": {
+    "id": 335,
+    "category": "Member Management",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "memberactive": {
+    "id": 336,
+    "category": "Member Management",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "welcometemplate": {
+    "id": 337,
+    "category": "Member Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "leavetemplate": {
+    "id": 338,
+    "category": "Member Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "welcomechannel": {
+    "id": 339,
+    "category": "Member Management",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "leavechannel": {
+    "id": 340,
+    "category": "Member Management",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "dmwelcome": {
+    "id": 341,
+    "category": "Member Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "dmleave": {
+    "id": 342,
+    "category": "Member Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "memberflags": {
+    "id": 343,
+    "category": "Member Management",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "memberalias": {
+    "id": 344,
+    "category": "Member Management",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "memberhistory": {
+    "id": 345,
+    "category": "Member Management",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.welcome"
+  },
+  "javastatus": {
+    "id": 346,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "bedrockstatus": {
+    "id": 347,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcplayers": {
+    "id": 348,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcmaxplayers": {
+    "id": 349,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcplayerlist": {
+    "id": 350,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcmotd": {
+    "id": 351,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mclatency": {
+    "id": 352,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcversion": {
+    "id": 353,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcuptime": {
+    "id": 354,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcoutagealert": {
+    "id": 355,
+    "category": "Minecraft",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcrestartannounce": {
+    "id": 356,
+    "category": "Minecraft",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcscheduledmaint": {
+    "id": 357,
+    "category": "Minecraft",
+    "authority": "Leaders",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcuserlookup": {
+    "id": 358,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcuuidlookup": {
+    "id": 359,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcskinlookup": {
+    "id": 360,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcplayerhistory": {
+    "id": 361,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcleaderboard": {
+    "id": 362,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcplaytimeboard": {
+    "id": 363,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mckillboard": {
+    "id": 364,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcdeathboard": {
+    "id": 365,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcbalanceboard": {
+    "id": 366,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mceconomy": {
+    "id": 367,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcbalance": {
+    "id": 368,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcpay": {
+    "id": 369,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcbaltop": {
+    "id": 370,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mceventreg": {
+    "id": 371,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mceventlist": {
+    "id": 372,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mceventcancel": {
+    "id": 373,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcwhitelistreq": {
+    "id": 374,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcwhitelistapprove": {
+    "id": 375,
+    "category": "Minecraft",
+    "authority": "Trial Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcwhitelistdeny": {
+    "id": 376,
+    "category": "Minecraft",
+    "authority": "Trial Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcwhitelistlist": {
+    "id": 377,
+    "category": "Minecraft",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcwhitelistremove": {
+    "id": 378,
+    "category": "Minecraft",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcstaffreport": {
+    "id": 379,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcsupportticket": {
+    "id": 380,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcsetjava": {
+    "id": 381,
+    "category": "Minecraft",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcsetbedrock": {
+    "id": 382,
+    "category": "Minecraft",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcsetrcon": {
+    "id": 383,
+    "category": "Minecraft",
+    "authority": "Server Owner",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.minecraft"
+  },
+  "mcrconcmd": {
+    "id": 384,
+    "category": "Minecraft",
+    "authority": "Leaders",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.minecraft"
+  },
+  "mcseed": {
+    "id": 385,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcworldinfo": {
+    "id": 386,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcdifficulty": {
+    "id": 387,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcplugins": {
+    "id": 388,
+    "category": "Minecraft",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcmods": {
+    "id": 389,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcserverinfo": {
+    "id": 390,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcplayerhead": {
+    "id": 391,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcskinrender": {
+    "id": 392,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcadvancements": {
+    "id": 393,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcstats": {
+    "id": 394,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mckdratio": {
+    "id": 395,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcplayertime": {
+    "id": 396,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcguilds": {
+    "id": 397,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcguildinfo": {
+    "id": 398,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcfactions": {
+    "id": 399,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcfactioninfo": {
+    "id": 400,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mctowny": {
+    "id": 401,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mctownyinfo": {
+    "id": 402,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mciteminfo": {
+    "id": 403,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mcblockinfo": {
+    "id": 404,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "mccrafting": {
+    "id": 405,
+    "category": "Minecraft",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.minecraft"
+  },
+  "staffapply": {
+    "id": 406,
+    "category": "Staff Management",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffappreview": {
+    "id": 407,
+    "category": "Staff Management",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffappaccept": {
+    "id": 408,
+    "category": "Staff Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffappdeny": {
+    "id": 409,
+    "category": "Staff Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffpromote": {
+    "id": 410,
+    "category": "Staff Management",
+    "authority": "Leaders",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.staff"
+  },
+  "staffdemote": {
+    "id": 411,
+    "category": "Staff Management",
+    "authority": "Leaders",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.staff"
+  },
+  "staffwarn": {
+    "id": 412,
+    "category": "Staff Management",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "moderate_members"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffunwarn": {
+    "id": 413,
+    "category": "Staff Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "moderate_members"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffwarns": {
+    "id": 414,
+    "category": "Staff Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "moderate_members"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffclearwarns": {
+    "id": 415,
+    "category": "Staff Management",
+    "authority": "Leaders",
+    "discord_permissions": [
+      "moderate_members"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.staff"
+  },
+  "staffactivity": {
+    "id": 416,
+    "category": "Staff Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffleave": {
+    "id": 417,
+    "category": "Staff Management",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffleavelist": {
+    "id": 418,
+    "category": "Staff Management",
+    "authority": "Senior Moderators",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffleaveapprove": {
+    "id": 419,
+    "category": "Staff Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffleavedeny": {
+    "id": 420,
+    "category": "Staff Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffaddnote": {
+    "id": 421,
+    "category": "Staff Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffdelnote": {
+    "id": 422,
+    "category": "Staff Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffviewnotes": {
+    "id": 423,
+    "category": "Staff Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffeval": {
+    "id": 424,
+    "category": "Staff Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffduty": {
+    "id": 425,
+    "category": "Staff Management",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffonduty": {
+    "id": 426,
+    "category": "Staff Management",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffoffduty": {
+    "id": 427,
+    "category": "Staff Management",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffschedule": {
+    "id": 428,
+    "category": "Staff Management",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffsetschedule": {
+    "id": 429,
+    "category": "Staff Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffreport": {
+    "id": 430,
+    "category": "Staff Management",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffreports": {
+    "id": 431,
+    "category": "Staff Management",
+    "authority": "Leaders",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffresolve": {
+    "id": 432,
+    "category": "Staff Management",
+    "authority": "Leaders",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffstats": {
+    "id": 433,
+    "category": "Staff Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffhistory": {
+    "id": 434,
+    "category": "Staff Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffperformance": {
+    "id": 435,
+    "category": "Staff Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffroleassign": {
+    "id": 436,
+    "category": "Staff Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffhierarchy": {
+    "id": 437,
+    "category": "Staff Management",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffsetrank": {
+    "id": 438,
+    "category": "Staff Management",
+    "authority": "Server Owner",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.staff"
+  },
+  "staffdelrank": {
+    "id": 439,
+    "category": "Staff Management",
+    "authority": "Server Owner",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.staff"
+  },
+  "stafflist": {
+    "id": 440,
+    "category": "Staff Management",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffactive": {
+    "id": 441,
+    "category": "Staff Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffinactive": {
+    "id": 442,
+    "category": "Staff Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffpoints": {
+    "id": 443,
+    "category": "Staff Management",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffaddpoints": {
+    "id": 444,
+    "category": "Staff Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffdelpoints": {
+    "id": 445,
+    "category": "Staff Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffleaderboard": {
+    "id": 446,
+    "category": "Staff Management",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffshiftstart": {
+    "id": 447,
+    "category": "Staff Management",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffshiftend": {
+    "id": 448,
+    "category": "Staff Management",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffshiftlogs": {
+    "id": 449,
+    "category": "Staff Management",
+    "authority": "Head Moderators",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "stafftasks": {
+    "id": 450,
+    "category": "Staff Management",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffaddtask": {
+    "id": 451,
+    "category": "Staff Management",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffcompletetask": {
+    "id": 452,
+    "category": "Staff Management",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffdeltask": {
+    "id": 453,
+    "category": "Staff Management",
+    "authority": "Senior Moderators",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffcheckin": {
+    "id": 454,
+    "category": "Staff Management",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "staffaudit": {
+    "id": 455,
+    "category": "Staff Management",
+    "authority": "Leaders",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.staff"
+  },
+  "poll": {
+    "id": 456,
+    "category": "Community",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "advpoll": {
+    "id": 457,
+    "category": "Community",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "closepoll": {
+    "id": 458,
+    "category": "Community",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "vote": {
+    "id": 459,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "unvote": {
+    "id": 460,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "pollresults": {
+    "id": 461,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "suggestsubmit": {
+    "id": 462,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "suggestreview": {
+    "id": 463,
+    "category": "Community",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "suggestcomment": {
+    "id": 464,
+    "category": "Community",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "rank": {
+    "id": 465,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "levels": {
+    "id": 466,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "setxp": {
+    "id": 467,
+    "category": "Community",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "addxp": {
+    "id": 468,
+    "category": "Community",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "removexp": {
+    "id": 469,
+    "category": "Community",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "setlevel": {
+    "id": 470,
+    "category": "Community",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "xpmultiplier": {
+    "id": 471,
+    "category": "Community",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "levelrewards": {
+    "id": 472,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "addlevelreward": {
+    "id": 473,
+    "category": "Community",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "dellevelreward": {
+    "id": 474,
+    "category": "Community",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_roles"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "rep": {
+    "id": 475,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "replist": {
+    "id": 476,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "achievements": {
+    "id": 477,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "giveachievement": {
+    "id": 478,
+    "category": "Community",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "revokeachievement": {
+    "id": 479,
+    "category": "Community",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "daily": {
+    "id": 480,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "streak": {
+    "id": 481,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "claimstreak": {
+    "id": 482,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "resetstreak": {
+    "id": 483,
+    "category": "Community",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "communitytop": {
+    "id": 484,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "trivia": {
+    "id": 485,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "startquiz": {
+    "id": 486,
+    "category": "Community",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "answerquiz": {
+    "id": 487,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "endquiz": {
+    "id": 488,
+    "category": "Community",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "mcfacts": {
+    "id": 489,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "addmcfact": {
+    "id": 490,
+    "category": "Community",
+    "authority": "Senior Moderators",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "communityevent": {
+    "id": 491,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "eventremind": {
+    "id": 492,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "starboardsummary": {
+    "id": 493,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "starboardtop": {
+    "id": 494,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "rafflestart": {
+    "id": 495,
+    "category": "Community",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "raffleenter": {
+    "id": 496,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "raffleend": {
+    "id": 497,
+    "category": "Community",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "rafflewinner": {
+    "id": 498,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "coinflip": {
+    "id": 499,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "rolldice": {
+    "id": 500,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "8ball": {
+    "id": 501,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "quote": {
+    "id": 502,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "addquote": {
+    "id": 503,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "delquote": {
+    "id": 504,
+    "category": "Community",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "manage_messages"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "listquotes": {
+    "id": 505,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "hug": {
+    "id": 506,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "pat": {
+    "id": 507,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "highfive": {
+    "id": 508,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "slap": {
+    "id": 509,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "marry": {
+    "id": 510,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "divorce": {
+    "id": 511,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "marriageprofile": {
+    "id": 512,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "ship": {
+    "id": 513,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "meme": {
+    "id": 514,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "mcquiz": {
+    "id": 515,
+    "category": "Community",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.community"
+  },
+  "messagedellog": {
+    "id": 516,
+    "category": "Logging",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "messageeditlog": {
+    "id": 517,
+    "category": "Logging",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "memberjoinlog": {
+    "id": 518,
+    "category": "Logging",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "memberleavelog": {
+    "id": 519,
+    "category": "Logging",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "banlog": {
+    "id": 520,
+    "category": "Logging",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "unbanlog": {
+    "id": 521,
+    "category": "Logging",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "timeoutlog": {
+    "id": 522,
+    "category": "Logging",
+    "authority": "Trial Moderators",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "rolechangelog": {
+    "id": 523,
+    "category": "Logging",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "channelchangelog": {
+    "id": 524,
+    "category": "Logging",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "nickchangelog": {
+    "id": 525,
+    "category": "Logging",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "voiceactivitylog": {
+    "id": 526,
+    "category": "Logging",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "invitetracklog": {
+    "id": 527,
+    "category": "Logging",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "botactivitylog": {
+    "id": 528,
+    "category": "Logging",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "cmdexecutionlog": {
+    "id": 529,
+    "category": "Logging",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "staffactionlog": {
+    "id": 530,
+    "category": "Logging",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "securityalertlog": {
+    "id": 531,
+    "category": "Logging",
+    "authority": "Leaders",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "exportlogs": {
+    "id": 532,
+    "category": "Logging",
+    "authority": "Leaders",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.logging_system"
+  },
+  "searchmodhistory": {
+    "id": 533,
+    "category": "Logging",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "auditsearch": {
+    "id": 534,
+    "category": "Logging",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "clearlogs": {
+    "id": 535,
+    "category": "Logging",
+    "authority": "Server Owner",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.logging_system"
+  },
+  "logfilter": {
+    "id": 536,
+    "category": "Logging",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "setlogformat": {
+    "id": 537,
+    "category": "Logging",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "viewlogsettings": {
+    "id": 538,
+    "category": "Logging",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "togglesecurityalert": {
+    "id": 539,
+    "category": "Logging",
+    "authority": "Leaders",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "alertstaffchannel": {
+    "id": 540,
+    "category": "Logging",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "raidlog": {
+    "id": 541,
+    "category": "Logging",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "spamlog": {
+    "id": 542,
+    "category": "Logging",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "webhooklog": {
+    "id": 543,
+    "category": "Logging",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "emojilog": {
+    "id": 544,
+    "category": "Logging",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "stickerlog": {
+    "id": 545,
+    "category": "Logging",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "threadlog": {
+    "id": 546,
+    "category": "Logging",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "stageactivitylog": {
+    "id": 547,
+    "category": "Logging",
+    "authority": "Senior Moderators",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "automodactionlog": {
+    "id": 548,
+    "category": "Logging",
+    "authority": "Moderators",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "permissionchangelog": {
+    "id": 549,
+    "category": "Logging",
+    "authority": "Leaders",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "guildupdatelog": {
+    "id": 550,
+    "category": "Logging",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "integrationlog": {
+    "id": 551,
+    "category": "Logging",
+    "authority": "Leaders",
+    "discord_permissions": [
+      "view_audit_log"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "logretention": {
+    "id": 552,
+    "category": "Logging",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "purgeauditlogs": {
+    "id": 553,
+    "category": "Logging",
+    "authority": "Server Owner",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.logging_system"
+  },
+  "logchannelstatus": {
+    "id": 554,
+    "category": "Logging",
+    "authority": "Helpers",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "testlogging": {
+    "id": 555,
+    "category": "Logging",
+    "authority": "Head Moderators",
+    "discord_permissions": [
+      "manage_guild"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.logging_system"
+  },
+  "help": {
+    "id": 556,
+    "category": "Utility",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.utility"
+  },
+  "commands": {
+    "id": 557,
+    "category": "Utility",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.utility"
+  },
+  "cmdinfo": {
+    "id": 558,
+    "category": "Utility",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.utility"
+  },
+  "botinfo": {
+    "id": 559,
+    "category": "Utility",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.utility"
+  },
+  "ping": {
+    "id": 560,
+    "category": "Utility",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.utility"
+  },
+  "uptime": {
+    "id": 561,
+    "category": "Utility",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.utility"
+  },
+  "botstats": {
+    "id": 562,
+    "category": "Utility",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.utility"
+  },
+  "avatar": {
+    "id": 563,
+    "category": "Utility",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.utility"
+  },
+  "banner": {
+    "id": 564,
+    "category": "Utility",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.utility"
+  },
+  "userinfo": {
+    "id": 565,
+    "category": "Utility",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.utility"
+  },
+  "serverinfo": {
+    "id": 566,
+    "category": "Utility",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.utility"
+  },
+  "roleinfo": {
+    "id": 567,
+    "category": "Utility",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.utility"
+  },
+  "channelinfo": {
+    "id": 568,
+    "category": "Utility",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.utility"
+  },
+  "permsinfo": {
+    "id": 569,
+    "category": "Utility",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.utility"
+  },
+  "inviteinfo": {
+    "id": 570,
+    "category": "Utility",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.utility"
+  },
+  "timestamp": {
+    "id": 571,
+    "category": "Utility",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.utility"
+  },
+  "remind": {
+    "id": 572,
+    "category": "Utility",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.utility"
+  },
+  "listreminders": {
+    "id": 573,
+    "category": "Utility",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.utility"
+  },
+  "delreminder": {
+    "id": 574,
+    "category": "Utility",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.utility"
+  },
+  "calc": {
+    "id": 575,
+    "category": "Utility",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.utility"
+  },
+  "translate": {
+    "id": 576,
+    "category": "Utility",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.utility"
+  },
+  "time": {
+    "id": 577,
+    "category": "Utility",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.utility"
+  },
+  "textformat": {
+    "id": 578,
+    "category": "Utility",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.utility"
+  },
+  "urlvalidate": {
+    "id": 579,
+    "category": "Utility",
+    "authority": "Helpers",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.utility"
+  },
+  "randompick": {
+    "id": 580,
+    "category": "Utility",
+    "authority": "Regular Members",
+    "discord_permissions": [],
+    "confirmation_required": false,
+    "module": "cogs.utility"
+  },
+  "bothealth": {
+    "id": 581,
+    "category": "Bot Owner",
+    "authority": "Server Owner",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.owner"
+  },
+  "dbhealth": {
+    "id": 582,
+    "category": "Bot Owner",
+    "authority": "Server Owner",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.owner"
+  },
+  "cfgbackup": {
+    "id": 583,
+    "category": "Bot Owner",
+    "authority": "Server Owner",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.owner"
+  },
+  "cfgrestore": {
+    "id": 584,
+    "category": "Bot Owner",
+    "authority": "Server Owner",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.owner"
+  },
+  "extreload": {
+    "id": 585,
+    "category": "Bot Owner",
+    "authority": "Server Owner",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.owner"
+  },
+  "extlist": {
+    "id": 586,
+    "category": "Bot Owner",
+    "authority": "Server Owner",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.owner"
+  },
+  "extload": {
+    "id": 587,
+    "category": "Bot Owner",
+    "authority": "Server Owner",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.owner"
+  },
+  "extunload": {
+    "id": 588,
+    "category": "Bot Owner",
+    "authority": "Server Owner",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.owner"
+  },
+  "maintmode": {
+    "id": 589,
+    "category": "Bot Owner",
+    "authority": "Server Owner",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.owner"
+  },
+  "botstatus": {
+    "id": 590,
+    "category": "Bot Owner",
+    "authority": "Server Owner",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.owner"
+  },
+  "activitystatus": {
+    "id": 591,
+    "category": "Bot Owner",
+    "authority": "Server Owner",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.owner"
+  },
+  "errorreports": {
+    "id": 592,
+    "category": "Bot Owner",
+    "authority": "Server Owner",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.owner"
+  },
+  "perfmonitor": {
+    "id": 593,
+    "category": "Bot Owner",
+    "authority": "Server Owner",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.owner"
+  },
+  "dbbackup": {
+    "id": 594,
+    "category": "Bot Owner",
+    "authority": "Server Owner",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.owner"
+  },
+  "dbrestore": {
+    "id": 595,
+    "category": "Bot Owner",
+    "authority": "Server Owner",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.owner"
+  },
+  "cacheclear": {
+    "id": 596,
+    "category": "Bot Owner",
+    "authority": "Server Owner",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.owner"
+  },
+  "cmdenable": {
+    "id": 597,
+    "category": "Bot Owner",
+    "authority": "Server Owner",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": false,
+    "module": "cogs.owner"
+  },
+  "cmddisable": {
+    "id": 598,
+    "category": "Bot Owner",
+    "authority": "Server Owner",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.owner"
+  },
+  "cmdpermcfg": {
+    "id": 599,
+    "category": "Bot Owner",
+    "authority": "Server Owner",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.owner"
+  },
+  "botshutdown": {
+    "id": 600,
+    "category": "Bot Owner",
+    "authority": "Server Owner",
+    "discord_permissions": [
+      "administrator"
+    ],
+    "confirmation_required": true,
+    "module": "cogs.owner"
+  }
+}
