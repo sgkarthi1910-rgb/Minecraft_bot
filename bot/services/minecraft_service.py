@@ -24,6 +24,84 @@ class MinecraftService:
         if self._session and not self._session.closed:
             await self._session.close()
 
+    async def _ping_java_api_fallback(self, host: str, port: int) -> Optional[Dict[str, Any]]:
+        """
+        HTTP API fallback using mcsrvstat.us when raw TCP SLP socket connections
+        are blocked by cloud hosting firewall or container DNS.
+        """
+        try:
+            session = await self.get_session()
+            url = f"https://api.mcsrvstat.us/3/{host}:{port}"
+            headers = {"User-Agent": "MinecraftDiscordBot/1.0"}
+            async with session.get(url, headers=headers, timeout=aiohttp.ClientTimeout(total=4.0)) as resp:
+                if resp.status == 200:
+                    data = await resp.json()
+                    if data.get("online"):
+                        motd_data = data.get("motd", {})
+                        if isinstance(motd_data, dict):
+                            motd = "\n".join(motd_data.get("clean", []))
+                        else:
+                            motd = str(motd_data or "")
+
+                        players_data = data.get("players", {}) or {}
+                        players_sample = [
+                            p.get("name") for p in players_data.get("list", [])
+                            if isinstance(p, dict) and "name" in p
+                        ] if players_data.get("list") else []
+
+                        proto = data.get("protocol", {})
+                        proto_ver = proto.get("version", 0) if isinstance(proto, dict) else (proto or 0)
+
+                        return {
+                            "online": True,
+                            "host": host,
+                            "port": port,
+                            "latency_ms": 150,
+                            "version": data.get("version", "Unknown"),
+                            "protocol": proto_ver,
+                            "players_online": players_data.get("online", 0),
+                            "players_max": players_data.get("max", 0),
+                            "players_sample": players_sample,
+                            "motd": motd.strip() or "Minecraft SMP Server",
+                            "favicon": data.get("icon")
+                        }
+        except Exception:
+            pass
+        return None
+
+    async def _ping_bedrock_api_fallback(self, host: str, port: int) -> Optional[Dict[str, Any]]:
+        """
+        HTTP API fallback using mcsrvstat.us for Bedrock servers when UDP is blocked by hosting firewall.
+        """
+        try:
+            session = await self.get_session()
+            url = f"https://api.mcsrvstat.us/bedrock/3/{host}:{port}"
+            headers = {"User-Agent": "MinecraftDiscordBot/1.0"}
+            async with session.get(url, headers=headers, timeout=aiohttp.ClientTimeout(total=4.0)) as resp:
+                if resp.status == 200:
+                    data = await resp.json()
+                    if data.get("online"):
+                        players_data = data.get("players", {}) or {}
+                        motd_data = data.get("motd", {})
+                        motd = "\n".join(motd_data.get("clean", [])) if isinstance(motd_data, dict) else str(motd_data or "")
+                        return {
+                            "online": True,
+                            "host": host,
+                            "port": port,
+                            "latency_ms": 150,
+                            "edition": "MCPE",
+                            "server_name": motd.strip() or "Bedrock Server",
+                            "protocol": data.get("protocol", {}).get("version", 0) if isinstance(data.get("protocol"), dict) else (data.get("protocol") or 0),
+                            "version": data.get("version", "Unknown"),
+                            "players_online": players_data.get("online", 0),
+                            "players_max": players_data.get("max", 0),
+                            "world_name": "",
+                            "gamemode": data.get("gamemode", "Survival")
+                        }
+        except Exception:
+            pass
+        return None
+
     # --- Java Server List Ping (SLP) ---
     async def ping_java(self, host: str, port: int = 25565, timeout: float = 4.0) -> Dict[str, Any]:
         """
@@ -36,6 +114,9 @@ class MinecraftService:
                 timeout=timeout
             )
         except Exception as e:
+            fallback = await self._ping_java_api_fallback(host, port)
+            if fallback:
+                return fallback
             return {
                 "online": False,
                 "error": f"Failed to connect: {str(e)}",
@@ -131,6 +212,9 @@ class MinecraftService:
                 await writer.wait_closed()
             except Exception:
                 pass
+            fallback = await self._ping_java_api_fallback(host, port)
+            if fallback:
+                return fallback
             return {
                 "online": False,
                 "error": f"SLP handshake error: {str(e)}",
@@ -198,6 +282,9 @@ class MinecraftService:
                 }
             return {"online": False, "error": "Invalid pong payload", "host": host, "port": port}
         except Exception as e:
+            fallback = await self._ping_bedrock_api_fallback(host, port)
+            if fallback:
+                return fallback
             return {"online": False, "error": f"Bedrock ping timed out: {str(e)}", "host": host, "port": port}
 
     # --- Mojang Public API & Skins ---

@@ -52,6 +52,23 @@ class Moderation(commands.Cog):
                 "message_id": reaction.message.id
             }
 
+    def _parse_duration(self, duration_str: str) -> Optional[timedelta]:
+        if not duration_str:
+            return None
+        unit = duration_str[-1].lower()
+        try:
+            val = int(duration_str[:-1])
+            if val <= 0 or unit not in ('d', 'h', 'm', 's'):
+                return None
+            return (
+                timedelta(days=val) if unit == 'd'
+                else timedelta(hours=val) if unit == 'h'
+                else timedelta(minutes=val) if unit == 'm'
+                else timedelta(seconds=val)
+            )
+        except (ValueError, IndexError):
+            return None
+
     async def _check(self, ctx: commands.Context, cmd_name: str, target: Optional[discord.Member] = None) -> bool:
         res = await permission_manager.check_permission(ctx.guild, ctx.author, cmd_name, target=target, channel=ctx.channel)
         if not res.allowed:
@@ -89,10 +106,10 @@ class Moderation(commands.Cog):
     @commands.command(name="tempban")
     async def cmd_tempban(self, ctx: commands.Context, member: discord.Member, duration_str: str, *, reason: str = "Tempban"):
         if not await self._check(ctx, "tempban", member): return
-        # Parse duration (e.g. 7d, 2h, 30m)
-        unit = duration_str[-1].lower()
-        val = int(duration_str[:-1])
-        delta = timedelta(days=val) if unit == 'd' else timedelta(hours=val) if unit == 'h' else timedelta(minutes=val)
+        delta = self._parse_duration(duration_str)
+        if not delta:
+            await ctx.send("⚠️ Invalid duration format. Example: `7d`, `2h`, `30m`. Syntax: `!tempban <@member> <duration> [reason]`")
+            return
         expires_at = (datetime.utcnow() + delta).isoformat()
         
         await member.ban(reason=f"Tempban ({duration_str}): {reason}")
@@ -193,9 +210,10 @@ class Moderation(commands.Cog):
     @commands.command(name="tempmute")
     async def cmd_tempmute(self, ctx: commands.Context, member: discord.Member, duration_str: str, *, reason: str = "Tempmute"):
         if not await self._check(ctx, "tempmute", member): return
-        unit = duration_str[-1].lower()
-        val = int(duration_str[:-1])
-        delta = timedelta(days=val) if unit == 'd' else timedelta(hours=val) if unit == 'h' else timedelta(minutes=val)
+        delta = self._parse_duration(duration_str)
+        if not delta:
+            await ctx.send("⚠️ Invalid duration format. Example: `7d`, `2h`, `30m`. Syntax: `!tempmute <@member> <duration> [reason]`")
+            return
         expires_at = (datetime.utcnow() + delta).isoformat()
 
         muted_role = discord.utils.get(ctx.guild.roles, name="Muted")
@@ -213,9 +231,10 @@ class Moderation(commands.Cog):
     @commands.command(name="timeout")
     async def cmd_timeout(self, ctx: commands.Context, member: discord.Member, duration_str: str, *, reason: str = "Timeout"):
         if not await self._check(ctx, "timeout", member): return
-        unit = duration_str[-1].lower()
-        val = int(duration_str[:-1])
-        delta = timedelta(days=val) if unit == 'd' else timedelta(hours=val) if unit == 'h' else timedelta(minutes=val)
+        delta = self._parse_duration(duration_str)
+        if not delta:
+            await ctx.send("⚠️ Invalid duration format. Example: `7d`, `2h`, `30m`. Syntax: `!timeout <@member> <duration> [reason]`")
+            return
         await member.timeout(delta, reason=f"{ctx.author}: {reason}")
         await ctx.send(f"⏱️ Timed out **{member}** for `{duration_str}` | Reason: {reason}")
 
@@ -654,9 +673,10 @@ class Moderation(commands.Cog):
     @commands.command(name="temprole")
     async def cmd_temprole(self, ctx: commands.Context, member: discord.Member, role: discord.Role, duration_str: str):
         if not await self._check(ctx, "temprole", member): return
-        unit = duration_str[-1].lower()
-        val = int(duration_str[:-1])
-        delta = timedelta(days=val) if unit == 'd' else timedelta(hours=val) if unit == 'h' else timedelta(minutes=val)
+        delta = self._parse_duration(duration_str)
+        if not delta:
+            await ctx.send("⚠️ Invalid duration format. Example: `7d`, `2h`, `30m`. Syntax: `!temprole <@member> <@role> <duration>`")
+            return
         expires_at = (datetime.utcnow() + delta).isoformat()
         await member.add_roles(role)
         now = datetime.utcnow().isoformat()

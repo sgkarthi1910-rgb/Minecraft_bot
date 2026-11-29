@@ -489,9 +489,15 @@ class Administration(commands.Cog):
     @commands.command(name="gstart")
     async def cmd_gstart(self, ctx: commands.Context, duration_str: str, winners: int, *, prize: str):
         if not await self._check(ctx, "gstart"): return
-        unit = duration_str[-1].lower()
-        val = int(duration_str[:-1])
-        delta = timedelta(days=val) if unit == 'd' else timedelta(hours=val) if unit == 'h' else timedelta(minutes=val)
+        unit = duration_str[-1].lower() if duration_str else ""
+        try:
+            val = int(duration_str[:-1])
+            if val <= 0 or unit not in ('d', 'h', 'm', 's'):
+                raise ValueError()
+        except (ValueError, IndexError):
+            await ctx.send("⚠️ Invalid duration format. Example: `10m`, `2h`, `1d`. Syntax: `!gstart <duration> <winners> <prize>`")
+            return
+        delta = timedelta(days=val) if unit == 'd' else timedelta(hours=val) if unit == 'h' else timedelta(minutes=val) if unit == 'm' else timedelta(seconds=val)
         ends_at = datetime.utcnow() + delta
 
         embed = discord.Embed(title="🎉 GIVEAWAY!", description=f"**Prize:** {prize}\n**Winners:** {winners}\n**Hosted by:** {ctx.author.mention}\n**Ends:** <t:{int(ends_at.timestamp())}:R>", color=discord.Color.gold())

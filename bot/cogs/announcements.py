@@ -26,30 +26,85 @@ class Announcements(commands.Cog):
             return False
         return True
 
+    def _parse_time_spec(self, time_spec: str) -> Optional[datetime]:
+        time_spec = time_spec.strip()
+        # 1. Relative durations like 30m, 2h, 1d, 45s
+        if any(time_spec.lower().endswith(u) for u in ('s', 'm', 'h', 'd')):
+            unit = time_spec[-1].lower()
+            val_str = time_spec[:-1]
+            try:
+                val = int(val_str)
+                if val <= 0:
+                    return None
+                delta = (
+                    timedelta(days=val) if unit == 'd'
+                    else timedelta(hours=val) if unit == 'h'
+                    else timedelta(minutes=val) if unit == 'm'
+                    else timedelta(seconds=val)
+                )
+                return datetime.utcnow() + delta
+            except ValueError:
+                pass
+
+        # 2. ISO timestamp or datetime formats (e.g. 2026-11-29T15:40:00, 2026-12-01T15:00:00Z)
+        from datetime import timezone
+        clean_iso = time_spec.replace('Z', '+00:00')
+        try:
+            dt = datetime.fromisoformat(clean_iso)
+            if dt.tzinfo is not None:
+                dt = dt.astimezone(timezone.utc).replace(tzinfo=None)
+            return dt
+        except Exception:
+            pass
+
+        for fmt in ('%Y-%m-%d %H:%M:%S', '%Y-%m-%d %H:%M', '%Y-%m-%dT%H:%M:%S', '%Y-%m-%dT%H:%M'):
+            try:
+                return datetime.strptime(time_spec, fmt)
+            except ValueError:
+                pass
+        return None
+
     # 179. scheduleannounce
     @commands.command(name="scheduleannounce")
     async def cmd_scheduleannounce(self, ctx: commands.Context, channel: discord.TextChannel, time_spec: str, *, message: str):
         if not await self._check(ctx, "scheduleannounce"): return
-        unit = time_spec[-1].lower()
-        val = int(time_spec[:-1])
-        delta = timedelta(days=val) if unit == 'd' else timedelta(hours=val) if unit == 'h' else timedelta(minutes=val)
-        run_at = (datetime.utcnow() + delta).isoformat()
+        target_dt = self._parse_time_spec(time_spec)
+        if not target_dt:
+            await ctx.send(
+                "⚠️ Invalid time format. Specify a duration (e.g. `10m`, `2h`, `1d`) "
+                "or an ISO timestamp (e.g. `2026-12-01T15:00:00Z`).\n"
+                "Syntax: `!scheduleannounce <#channel> <time_spec> <message>`"
+            )
+            return
+        if target_dt <= datetime.utcnow():
+            await ctx.send("⚠️ Scheduled time must be in the future.")
+            return
+
+        run_at = target_dt.isoformat()
         cursor = await db.execute(
             "INSERT INTO scheduled_announcements (guild_id, channel_id, message, schedule_type, run_at, active) VALUES (?, ?, ?, 'once', ?, 1)",
             (str(ctx.guild.id), str(channel.id), message, run_at)
         )
-        await ctx.send(f"📅 Announcement #{cursor.lastrowid} scheduled for {channel.mention} in `{time_spec}`.")
+        await ctx.send(f"📅 Announcement #{cursor.lastrowid} scheduled for {channel.mention} at `{run_at}` (`{time_spec}`).")
 
     # 180. recurringannounce
     @commands.command(name="recurringannounce")
-    async def cmd_recurringannounce(self, ctx: commands.Context, channel: discord.TextChannel, interval_hours: int, *, message: str):
+    async def cmd_recurringannounce(self, ctx: commands.Context, channel: discord.TextChannel, interval_hours: str, *, message: str):
         if not await self._check(ctx, "recurringannounce"): return
-        run_at = (datetime.utcnow() + timedelta(hours=interval_hours)).isoformat()
+        clean_val = str(interval_hours).lower().rstrip("h").strip()
+        try:
+            hours = int(clean_val)
+            if hours <= 0:
+                raise ValueError()
+        except ValueError:
+            await ctx.send("⚠️ `interval_hours` must be a positive number of hours (e.g. `24` or `24h`). Syntax: `!recurringannounce <#channel> <interval_hours> <message>`")
+            return
+        run_at = (datetime.utcnow() + timedelta(hours=hours)).isoformat()
         cursor = await db.execute(
             "INSERT INTO scheduled_announcements (guild_id, channel_id, message, schedule_type, run_at, interval_hours, active) VALUES (?, ?, ?, 'recurring', ?, ?, 1)",
-            (str(ctx.guild.id), str(channel.id), message, run_at, interval_hours)
+            (str(ctx.guild.id), str(channel.id), message, run_at, hours)
         )
-        await ctx.send(f"🔄 Recurring announcement #{cursor.lastrowid} registered (Every `{interval_hours}h`).")
+        await ctx.send(f"🔄 Recurring announcement #{cursor.lastrowid} registered (Every `{hours}h`).")
 
     # 181. cancelannounce
     @commands.command(name="cancelannounce")
