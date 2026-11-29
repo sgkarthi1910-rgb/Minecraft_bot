@@ -18,3 +18,4 @@ logs/
 # Operating system files
 Thumbs.db
 .DS_Store
+test_announce_script.py

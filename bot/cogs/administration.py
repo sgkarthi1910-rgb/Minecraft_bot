@@ -682,13 +682,68 @@ class Administration(commands.Cog):
         await ctx.send(f"📌 Removed sticky message from {channel.mention}.")
 
     # 175. announce
-    @commands.command(name="announce")
-    async def cmd_announce(self, ctx: commands.Context, channel: discord.TextChannel, *, message: str):
+    @commands.command(name="announce", aliases=["announcement", "ann", "command"])
+    async def cmd_announce(
+        self,
+        ctx: commands.Context,
+        channel: Optional[Union[discord.TextChannel, discord.Thread, discord.VoiceChannel]] = None,
+        *,
+        message: str
+    ):
         if not await self._check(ctx, "announce"): return
-        embed = discord.Embed(title="📢 Server Announcement", description=message, color=discord.Color.gold(), timestamp=datetime.utcnow())
-        embed.set_footer(text=f"Posted by {ctx.author.display_name}")
-        await channel.send(embed=embed)
-        await ctx.send(f"✅ Dispatched announcement to {channel.mention}.")
+
+        target_channel = channel or ctx.channel
+
+        # Handle mentions if specified in message
+        ping_content = None
+        clean_message = message
+        if "@everyone" in clean_message:
+            ping_content = "@everyone"
+        elif "@here" in clean_message:
+            ping_content = "@here"
+
+        embed = discord.Embed(
+            title="📢 Server Announcement",
+            description=clean_message,
+            color=discord.Color.gold(),
+            timestamp=datetime.utcnow()
+        )
+        avatar_url = ctx.author.display_avatar.url if ctx.author.display_avatar else None
+        embed.set_footer(text=f"Posted by {ctx.author.display_name}", icon_url=avatar_url)
+
+        try:
+            await target_channel.send(content=ping_content, embed=embed)
+        except discord.Forbidden:
+            # Fallback to plain text if bot cannot send embeds in target channel
+            prefix_txt = f"{ping_content}\n" if ping_content else ""
+            await target_channel.send(f"{prefix_txt}📢 **Announcement from {ctx.author.display_name}:**\n{clean_message}")
+
+        if ctx.channel.id != target_channel.id:
+            await ctx.send(f"✅ Dispatched announcement to {target_channel.mention}.")
+        else:
+            try:
+                await ctx.message.delete()
+            except Exception:
+                pass
+            await ctx.send(f"✅ Announcement posted in {target_channel.mention}!", delete_after=5)
+
+    @cmd_announce.error
+    async def cmd_announce_error(self, ctx: commands.Context, error: Exception):
+        if isinstance(error, (commands.MissingRequiredArgument, commands.BadArgument)):
+            prefix = ctx.clean_prefix
+            embed = discord.Embed(
+                title="📢 Announcement Usage",
+                description=(
+                    f"**Usage:** `{prefix}announce <channel> <message>`\n"
+                    f"**Or:** `{prefix}announcement <channel> <message>`\n\n"
+                    f"**Examples:**\n"
+                    f"• `{prefix}announce #announcements Server maintenance starts at 10 PM!`\n"
+                    f"• `{prefix}announcement #general Welcome new members to the SMP!`\n"
+                    f"• `{prefix}announce Welcome everyone!` *(announces in current channel)*"
+                ),
+                color=discord.Color.blue()
+            )
+            await ctx.send(embed=embed)
 
     # 176. embed
     @commands.command(name="embed")

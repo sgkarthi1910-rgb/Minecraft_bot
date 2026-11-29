@@ -26,9 +26,12 @@ def setup_logging():
     root_logger.addHandler(console_handler)
 
     # File Handler with rotation
-    file_handler = logging.FileHandler(str(log_file), encoding="utf-8")
-    file_handler.setFormatter(formatter)
-    root_logger.addHandler(file_handler)
+    try:
+        file_handler = logging.FileHandler(str(log_file), encoding="utf-8")
+        file_handler.setFormatter(formatter)
+        root_logger.addHandler(file_handler)
+    except Exception:
+        pass
 
     # Silence noisy external loggers
     logging.getLogger("discord.gateway").setLevel(logging.WARNING)

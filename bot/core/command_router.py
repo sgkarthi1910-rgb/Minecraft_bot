@@ -33,6 +33,16 @@ class CommandCatalog:
                     self.by_category[cat] = []
                 self.by_category[cat].append(cmd)
 
+            # Register standard aliases for catalog queries
+            aliases = {
+                "announcement": "announce",
+                "ann": "announce",
+                "command": "announce",
+            }
+            for alias, target in aliases.items():
+                if target in self.by_name and alias not in self.by_name:
+                    self.by_name[alias] = self.by_name[target]
+
     def search(self, query: str, limit: int = 25) -> List[Dict[str, Any]]:
         q = query.strip().lower()
         if not q:

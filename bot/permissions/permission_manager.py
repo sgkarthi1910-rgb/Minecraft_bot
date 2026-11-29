@@ -33,7 +33,18 @@ class PermissionManager:
         self.matrix = _PERMISSION_MATRIX
 
     def get_command_spec(self, command_name: str) -> Optional[dict]:
-        return self.matrix.get(command_name.lower())
+        cmd = command_name.lower()
+        if cmd in self.matrix:
+            return self.matrix[cmd]
+        aliases = {
+            "announcement": "announce",
+            "ann": "announce",
+            "command": "announce",
+        }
+        target = aliases.get(cmd)
+        if target and target in self.matrix:
+            return self.matrix[target]
+        return None
 
     async def check_permission(
         self,
