@@ -5,6 +5,7 @@ Handles bot health, database backup/restore, extension hot-reloading, maintenanc
 import asyncio
 from datetime import datetime
 import json
+import math
 import os
 import platform
 import sys
@@ -34,7 +35,7 @@ class Owner(commands.Cog):
     @commands.command(name="bothealth")
     async def cmd_bothealth(self, ctx: commands.Context):
         if not await self._check(ctx, "bothealth"): return
-        ws_ping = round(self.bot.latency * 1000)
+        ws_ping = round(self.bot.latency * 1000) if (self.bot.latency and not math.isnan(self.bot.latency)) else 0
         embed = discord.Embed(title="🏥 Bot System Health Diagnostic", color=discord.Color.green())
         embed.add_field(name="WebSocket Heartbeat", value=f"`{ws_ping}ms` (Healthy)")
         embed.add_field(name="Event Loop Status", value="`Running - Latency normal`")

@@ -55,7 +55,10 @@ class PermissionManager:
             return PermissionCheckResult(True, "Bot Owner authorization", AuthorityLevel.SERVER_OWNER, actor_level)
 
         if not guild or not isinstance(actor, discord.Member):
-            return PermissionCheckResult(False, "Commands can only be executed in a server", AuthorityLevel.REGULAR_MEMBERS, AuthorityLevel.REGULAR_MEMBERS)
+            # Allow informational and general utility queries in direct messages
+            if spec and spec.get("category") in ["Utility", "Bot Owner"] and spec.get("authority") == "Regular Members":
+                return PermissionCheckResult(True, "Direct Message authorized", AuthorityLevel.REGULAR_MEMBERS, AuthorityLevel.REGULAR_MEMBERS)
+            return PermissionCheckResult(False, "This command can only be executed inside a Discord server.", AuthorityLevel.REGULAR_MEMBERS, AuthorityLevel.REGULAR_MEMBERS)
 
         settings = await db.get_guild_settings(guild.id)
 

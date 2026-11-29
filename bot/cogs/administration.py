@@ -1,6 +1,7 @@
 """
 Cog: Administration and Server Management (Commands 101 to 178)
 """
+import asyncio
 from datetime import datetime, timedelta
 import json
 from typing import Optional, Union
@@ -11,6 +12,17 @@ from bot.core.database import db
 from bot.core.ui import ConfirmView
 from bot.permissions.permission_manager import permission_manager
 from bot.services.ticket_service import ticket_service
+
+def parse_color(val: Optional[str], default: discord.Color = discord.Color.blue()) -> discord.Color:
+    if val:
+        val_str = str(val).strip()
+        if not val_str.startswith("#") and len(val_str) in (3, 6) and all(c in "0123456789abcdefABCDEF" for c in val_str):
+            val_str = "#" + val_str
+        try:
+            return discord.Color.from_str(val_str)
+        except Exception:
+            pass
+    return default
 
 class Administration(commands.Cog):
     """Commands 101-178: Administration and Server Management"""
@@ -54,9 +66,14 @@ class Administration(commands.Cog):
     @commands.command(name="settings")
     async def cmd_settings(self, ctx: commands.Context, module: str, key: str, value: str):
         if not await self._check(ctx, "settings"): return
-        field_name = f"{module}_{key}" if not key.startswith(module) else key
-        await db.execute(f"UPDATE guild_settings SET {key} = ? WHERE guild_id = ?", (value, str(ctx.guild.id)))
-        await ctx.send(f"✅ Updated setting `{key}` to `{value}`.")
+        s = await db.get_guild_settings(ctx.guild.id)
+        target_key = key.lower()
+        if target_key not in s:
+            target_key = f"{module}_{key}".lower()
+        if target_key not in s:
+            return await ctx.send(f"⚠️ Invalid setting `{key}`. Use `!config` to view valid settings.")
+        await db.update_guild_settings(ctx.guild.id, **{target_key: value})
+        await ctx.send(f"✅ Updated setting `{target_key}` to `{value}`.")
 
     # 104. prefix
     @commands.command(name="prefix")
@@ -94,7 +111,7 @@ class Administration(commands.Cog):
         s = await db.get_guild_settings(ctx.guild.id)
         cid = s.get("welcome_channel")
         ch = ctx.guild.get_channel(int(cid)) if cid else ctx.channel
-        embed = discord.Embed(title=s.get("welcome_title", "Welcome to Minecraft SMP!"), description=f"Welcome {ctx.author.mention} to **{ctx.guild.name}**!", color=discord.Color.from_str(s.get("welcome_color") or "#2ecc71"))
+        embed = discord.Embed(title=s.get("welcome_title", "Welcome to Minecraft SMP!"), description=f"Welcome {ctx.author.mention} to **{ctx.guild.name}**!", color=parse_color(s.get("welcome_color"), discord.Color.green()))
         if ch: await ch.send(embed=embed)
         await ctx.send(f"✅ Sent test welcome embed in {ch.mention}.")
 
@@ -113,7 +130,7 @@ class Administration(commands.Cog):
         s = await db.get_guild_settings(ctx.guild.id)
         cid = s.get("leave_channel")
         ch = ctx.guild.get_channel(int(cid)) if cid else ctx.channel
-        embed = discord.Embed(title=s.get("leave_title", "Goodbye, Adventurer!"), description=f"**{ctx.author.display_name}** left the server.", color=discord.Color.from_str(s.get("leave_color") or "#e74c3c"))
+        embed = discord.Embed(title=s.get("leave_title", "Goodbye, Adventurer!"), description=f"**{ctx.author.display_name}** left the server.", color=parse_color(s.get("leave_color"), discord.Color.red()))
         if ch: await ch.send(embed=embed)
         await ctx.send(f"✅ Sent test leave embed in {ch.mention}.")
 
@@ -128,7 +145,7 @@ class Administration(commands.Cog):
     @commands.command(name="testboost")
     async def cmd_testboost(self, ctx: commands.Context):
         if not await self._check(ctx, "testboost"): return
-        embed = discord.Embed(title="🚀 Server Boost Celebration!", description=f"Thank you {ctx.author.mention} for boosting **{ctx.guild.name}**!", color=discord.Color.nitro_pink())
+        embed = discord.Embed(title="🚀 Server Boost Celebration!", description=f"Thank you {ctx.author.mention} for boosting **{ctx.guild.name}**!", color=discord.Color.magenta())
         await ctx.send(embed=embed)
 
     # 113. greetdm

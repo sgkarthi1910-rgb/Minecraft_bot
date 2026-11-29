@@ -530,7 +530,7 @@ class Community(commands.Cog):
             "INSERT OR REPLACE INTO marriages (guild_id, user1_id, user2_id, married_at) VALUES (?, ?, ?, ?)",
             (str(ctx.guild.id), str(ctx.author.id), str(partner.id), datetime.utcnow().isoformat())
         )
-        embed = discord.Embed(title="💍 Just Married!", description=f"💖 Congratulations to {ctx.author.mention} and {partner.mention}!", color=discord.Color.nitro_pink())
+        embed = discord.Embed(title="💍 Just Married!", description=f"💖 Congratulations to {ctx.author.mention} and {partner.mention}!", color=discord.Color.magenta())
         await ctx.send(embed=embed)
 
     # 511. divorce

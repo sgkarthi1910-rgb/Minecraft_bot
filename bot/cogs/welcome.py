@@ -256,7 +256,7 @@ class Welcome(commands.Cog):
     async def cmd_listbirthdays(self, ctx: commands.Context):
         if not await self._check(ctx, "listbirthdays"): return
         rows = await db.fetch_all("SELECT user_id, birthday FROM member_profiles WHERE guild_id = ? AND birthday IS NOT NULL LIMIT 5", (str(ctx.guild.id),))
-        embed = discord.Embed(title="🎂 Upcoming Server Birthdays", color=discord.Color.nitro_pink())
+        embed = discord.Embed(title="🎂 Upcoming Server Birthdays", color=discord.Color.magenta())
         for r in rows:
             embed.add_field(name=f"<@{r['user_id']}>", value=r['birthday'], inline=False)
         await ctx.send(embed=embed)

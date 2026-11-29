@@ -27,33 +27,76 @@ class Minecraft(commands.Cog):
         return True
 
     # 346. javastatus
-    @commands.command(name="javastatus")
+    @commands.command(name="javastatus", aliases=["ip", "server", "smp", "serverip", "mcstatus"])
     async def cmd_javastatus(self, ctx: commands.Context, host: Optional[str] = None):
         if not await self._check(ctx, "javastatus"): return
         s = await db.get_guild_settings(ctx.guild.id)
         target_host = host or s.get("mc_java_host") or MC_JAVA_HOST
         target_port = s.get("mc_java_port") or MC_JAVA_PORT
 
-        msg = await ctx.send(f"🔍 Pinging Java server `{target_host}:{target_port}`...")
+        if ":" in str(target_host):
+            parts = str(target_host).split(":", 1)
+            target_host = parts[0]
+            try:
+                target_port = int(parts[1])
+            except ValueError:
+                pass
+
+        msg = await ctx.send(f"🔍 Fetching live SMP server status for `{target_host}:{target_port}`...")
         res = await minecraft_service.ping_java(target_host, target_port)
+        bedrock_host = s.get("mc_bedrock_host") or MC_BEDROCK_HOST
+        bedrock_port = s.get("mc_bedrock_port") or MC_BEDROCK_PORT
+
         if res.get("online"):
-            embed = discord.Embed(title=f"🟢 Java Server Online: {target_host}", color=discord.Color.green())
-            embed.add_field(name="Players", value=f"**{res['players_online']}** / {res['players_max']}")
-            embed.add_field(name="Ping", value=f"`{res['latency_ms']}ms`")
-            embed.add_field(name="Version", value=res.get("version", "Unknown"))
-            embed.add_field(name="MOTD", value=f"```{res.get('motd', 'Minecraft Server')}```", inline=False)
+            embed = discord.Embed(
+                title="🎮 Minecraft SMP Server Status",
+                description=f"```{res.get('motd', 'TGZ family ➠ Lifesteal !')}\n/discord | JOIN NOW```",
+                color=discord.Color.green()
+            )
+            embed.add_field(
+                name="🔷 JAVA EDITION",
+                value=f"🔗 **IP:** `{target_host}:{target_port}`\n💻 **Version:** `{res.get('version', '1.21+')}`\n📶 **Ping:** `{res.get('latency_ms', 0)}ms`",
+                inline=False
+            )
+            embed.add_field(
+                name="📱 BEDROCK EDITION",
+                value=f"🔗 **IP:** `{bedrock_host}`\n🔌 **Port:** `{bedrock_port}`",
+                inline=False
+            )
+            sample_players = res.get("players_sample") or []
+            players_str = f"**{res['players_online']} / {res['players_max']}** online"
+            if sample_players:
+                players_str += f"\n`{', '.join(sample_players[:10])}`"
+            embed.add_field(name="👥 PLAYERS", value=players_str, inline=False)
+            embed.set_footer(text="Type !ip, !javastatus, or !bedrockstatus to fetch details anytime")
             await msg.edit(content=None, embed=embed)
         else:
-            embed = discord.Embed(title=f"🔴 Java Server Offline: {target_host}", description=res.get("error", "Host unreachable"), color=discord.Color.red())
+            embed = discord.Embed(
+                title=f"🔴 Java Server Offline: {target_host}",
+                description=res.get("error", "Host unreachable"),
+                color=discord.Color.red()
+            )
+            embed.add_field(
+                name="Configured Details",
+                value=f"Java: `{target_host}:{target_port}`\nBedrock: `{bedrock_host}:{bedrock_port}`"
+            )
             await msg.edit(content=None, embed=embed)
 
     # 347. bedrockstatus
     @commands.command(name="bedrockstatus")
-    async def cmd_bedrockstatus(self, ctx: commands.Context, host: Optional[str] = None, port: int = 19132):
+    async def cmd_bedrockstatus(self, ctx: commands.Context, host: Optional[str] = None, port: Optional[int] = None):
         if not await self._check(ctx, "bedrockstatus"): return
         s = await db.get_guild_settings(ctx.guild.id)
         target_host = host or s.get("mc_bedrock_host") or MC_BEDROCK_HOST
         target_port = port or s.get("mc_bedrock_port") or MC_BEDROCK_PORT
+
+        if ":" in str(target_host):
+            parts = str(target_host).split(":", 1)
+            target_host = parts[0]
+            try:
+                target_port = int(parts[1])
+            except ValueError:
+                pass
 
         msg = await ctx.send(f"🔍 Pinging Bedrock server `{target_host}:{target_port}`...")
         res = await minecraft_service.ping_bedrock(target_host, target_port)
@@ -154,10 +197,11 @@ class Minecraft(commands.Cog):
         if not await self._check(ctx, "mcuserlookup"): return
         user = await minecraft_service.lookup_user(username)
         if not user: return await ctx.send(f"Player `{username}` not found on Mojang.")
-        embed = discord.Embed(title=f"⛏️ Player: {user['name']}", color=discord.Color.green())
-        embed.add_field(name="UUID", value=f"`{user['dashed_uuid']}`", inline=False)
-        embed.set_thumbnail(url=user["avatar_url"])
-        embed.set_image(url=user["body_url"])
+        uuid_val = user.get("dashed_uuid") or user.get("uuid", "Unknown")
+        embed = discord.Embed(title=f"⛏️ Player: {user.get('name', username)}", color=discord.Color.green())
+        embed.add_field(name="UUID", value=f"`{uuid_val}`", inline=False)
+        if user.get("avatar_url"): embed.set_thumbnail(url=user["avatar_url"])
+        if user.get("body_url"): embed.set_image(url=user["body_url"])
         await ctx.send(embed=embed)
 
     # 359. mcuuidlookup
@@ -175,9 +219,11 @@ class Minecraft(commands.Cog):
         if not await self._check(ctx, "mcskinlookup"): return
         user = await minecraft_service.lookup_user(username)
         if not user: return await ctx.send(f"Player `{username}` not found.")
-        embed = discord.Embed(title=f"🎨 Skin: {user['name']}", color=discord.Color.blue())
-        embed.set_image(url=user["body_url"])
-        embed.add_field(name="Skin Download", value=f"[Direct Download]({user['skin_url']})")
+        embed = discord.Embed(title=f"🎨 Skin: {user.get('name', username)}", color=discord.Color.blue())
+        if user.get("body_url") or user.get("avatar_url"):
+            embed.set_image(url=user.get("body_url") or user.get("avatar_url"))
+        if user.get("skin_url"):
+            embed.add_field(name="Skin Download", value=f"[Direct Download]({user['skin_url']})")
         await ctx.send(embed=embed)
 
     # 361. mcplayerhistory

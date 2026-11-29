@@ -14,7 +14,7 @@ DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 # Discord Credentials
 DISCORD_TOKEN = os.getenv("DISCORD_TOKEN", "")
-DEFAULT_PREFIX = os.getenv("DEFAULT_PREFIX", "$")
+DEFAULT_PREFIX = os.getenv("DEFAULT_PREFIX", "!")
 BOT_OWNER_ID = int(os.getenv("BOT_OWNER_ID", "0"))
 
 # Database Configuration
@@ -23,10 +23,10 @@ DB_BACKUP_DIR = DATA_DIR / "backups"
 DB_BACKUP_DIR.mkdir(parents=True, exist_ok=True)
 
 # Minecraft Server Defaults
-MC_JAVA_HOST = os.getenv("MC_JAVA_HOST", "play.mysmp.net")
-MC_JAVA_PORT = int(os.getenv("MC_JAVA_PORT", "25565"))
-MC_BEDROCK_HOST = os.getenv("MC_BEDROCK_HOST", "bedrock.mysmp.net")
-MC_BEDROCK_PORT = int(os.getenv("MC_BEDROCK_PORT", "19132"))
+MC_JAVA_HOST = os.getenv("MC_JAVA_HOST", "node2.vyroxsmp.online")
+MC_JAVA_PORT = int(os.getenv("MC_JAVA_PORT", "10010"))
+MC_BEDROCK_HOST = os.getenv("MC_BEDROCK_HOST", "node2.vyroxsmp.online")
+MC_BEDROCK_PORT = int(os.getenv("MC_BEDROCK_PORT", "10011"))
 MC_RCON_HOST = os.getenv("MC_RCON_HOST", "127.0.0.1")
 MC_RCON_PORT = int(os.getenv("MC_RCON_PORT", "25575"))
 MC_RCON_PASSWORD = os.getenv("MC_RCON_PASSWORD", "")

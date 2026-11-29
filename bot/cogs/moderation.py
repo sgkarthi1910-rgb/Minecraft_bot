@@ -239,9 +239,9 @@ class Moderation(commands.Cog):
 
     # 14. unwarn
     @commands.command(name="unwarn")
-    async def cmd_unwarn(self, ctx: commands.Context, warning_id: str, *, reason: str = "Pardoned"):
+    async def cmd_unwarn(self, ctx: commands.Context, warning_id: Union[int, str], *, reason: str = "Pardoned"):
         if not await self._check(ctx, "unwarn"): return
-        wid = int(warning_id.replace("W-", "").replace("w-", ""))
+        wid = int(str(warning_id).replace("W-", "").replace("w-", ""))
         await db.execute("DELETE FROM warnings WHERE warning_id = ? AND guild_id = ?", (wid, str(ctx.guild.id)))
         await ctx.send(f"✅ Removed warning `W-{wid}` | Reason: {reason}")
 
@@ -266,9 +266,9 @@ class Moderation(commands.Cog):
 
     # 17. editwarn
     @commands.command(name="editwarn")
-    async def cmd_editwarn(self, ctx: commands.Context, warning_id: str, *, new_reason: str):
+    async def cmd_editwarn(self, ctx: commands.Context, warning_id: Union[int, str], *, new_reason: str):
         if not await self._check(ctx, "editwarn"): return
-        wid = int(warning_id.replace("W-", "").replace("w-", ""))
+        wid = int(str(warning_id).replace("W-", "").replace("w-", ""))
         await db.execute("UPDATE warnings SET reason = ? WHERE warning_id = ? AND guild_id = ?", (new_reason, wid, str(ctx.guild.id)))
         await ctx.send(f"✏️ Updated warning `W-{wid}` reason to: {new_reason}")
 

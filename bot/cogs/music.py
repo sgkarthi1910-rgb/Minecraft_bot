@@ -34,9 +34,18 @@ class Music(commands.Cog):
             track = await music_service.search_or_resolve(query, ctx.author.id, ctx.author.display_name)
             if not track:
                 return await ctx.send("Could not resolve audio stream.")
+
+            # Auto-connect to voice if author is in a voice channel and bot isn't
+            if ctx.author.voice and not ctx.voice_client:
+                try:
+                    await ctx.author.voice.channel.connect(reconnect=True)
+                except Exception:
+                    pass
+
             if not player.is_playing:
                 player.current_track = track
                 player.is_playing = True
+                player.is_paused = False
                 await ctx.send(f"🎵 Now playing: **{track.title}** `[{track.formatted_duration}]`")
             else:
                 player.add_track(track)
@@ -49,32 +58,82 @@ class Music(commands.Cog):
     async def cmd_pause(self, ctx: commands.Context):
         if not await self._check(ctx, "pause"): return
         player = music_service.get_player(ctx.guild.id)
-        if player.is_playing and not player.is_paused:
+        vc = ctx.voice_client or ctx.guild.voice_client
+
+        # If discord voice is connected and actively streaming audio
+        if vc and hasattr(vc, "is_playing") and vc.is_playing():
+            vc.pause()
             player.is_paused = True
-            await ctx.send("⏸️ Playback paused.")
-        else:
-            await ctx.send("Player is not playing or already paused.")
+            player.is_playing = False
+            return await ctx.send("⏸️ Playback paused.")
+
+        # If discord voice is already paused
+        if vc and hasattr(vc, "is_paused") and vc.is_paused():
+            return await ctx.send("⏸️ Playback is already paused. Use `!resume` or `$resume` to continue.")
+
+        # If track is active in queue player
+        if player.current_track or player.is_playing:
+            player.is_paused = True
+            player.is_playing = False
+            if vc and hasattr(vc, "pause") and not (hasattr(vc, "is_paused") and vc.is_paused()):
+                try:
+                    vc.pause()
+                except Exception:
+                    pass
+            return await ctx.send("⏸️ Playback paused.")
+
+        if player.is_paused:
+            return await ctx.send("⏸️ Playback is already paused.")
+
+        await ctx.send("❌ Nothing is currently playing to pause.")
 
     # 263. resume
     @commands.command(name="resume")
     async def cmd_resume(self, ctx: commands.Context):
         if not await self._check(ctx, "resume"): return
         player = music_service.get_player(ctx.guild.id)
+        vc = ctx.voice_client or ctx.guild.voice_client
+
+        if vc and hasattr(vc, "is_paused") and vc.is_paused():
+            vc.resume()
+            player.is_paused = False
+            player.is_playing = True
+            return await ctx.send("▶️ Playback resumed.")
+
         if player.is_paused:
             player.is_paused = False
-            await ctx.send("▶️ Playback resumed.")
-        else:
-            await ctx.send("Player is not paused.")
+            player.is_playing = True
+            if vc and hasattr(vc, "resume"):
+                try:
+                    vc.resume()
+                except Exception:
+                    pass
+            return await ctx.send("▶️ Playback resumed.")
+
+        if (vc and hasattr(vc, "is_playing") and vc.is_playing()) or player.is_playing:
+            return await ctx.send("▶️ Playback is already active.")
+
+        await ctx.send("❌ Playback is not paused or no track is queued.")
 
     # 264. skip
     @commands.command(name="skip")
     async def cmd_skip(self, ctx: commands.Context):
         if not await self._check(ctx, "skip"): return
         player = music_service.get_player(ctx.guild.id)
+        vc = ctx.voice_client or ctx.guild.voice_client
+        if vc and hasattr(vc, "stop"):
+            try:
+                vc.stop()
+            except Exception:
+                pass
         nxt = player.next_track()
         if nxt:
+            player.is_playing = True
+            player.is_paused = False
             await ctx.send(f"⏭️ Skipped track. Now playing: **{nxt.title}**")
         else:
+            player.is_playing = False
+            player.is_paused = False
             await ctx.send("⏹️ End of queue reached.")
 
     # 265. stop
@@ -85,6 +144,13 @@ class Music(commands.Cog):
         player.clear_queue()
         player.current_track = None
         player.is_playing = False
+        player.is_paused = False
+        vc = ctx.voice_client or ctx.guild.voice_client
+        if vc and hasattr(vc, "stop"):
+            try:
+                vc.stop()
+            except Exception:
+                pass
         await ctx.send("⏹️ Audio playback stopped and queue cleared.")
 
     # 266. queue

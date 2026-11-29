@@ -3,11 +3,13 @@ Cog: Utility and Information (Commands 556 to 580)
 Includes interactive searchable help system, botinfo, ping, uptime, userinfo, serverinfo, calculator, reminders, and timestamps.
 """
 from datetime import datetime, timedelta
+import math
 import platform
 import random
 import time
 from typing import Optional, Union, List
 import discord
+from discord import app_commands
 from discord.ext import commands
 
 from bot.core.database import db
@@ -30,7 +32,8 @@ class Utility(commands.Cog):
         return True
 
     # 556. help
-    @commands.command(name="help")
+    @commands.hybrid_command(name="help", description="Minecraft SMP Bot help and command reference.")
+    @app_commands.describe(query="Optional command name to look up")
     async def cmd_help(self, ctx: commands.Context, *, query: Optional[str] = None):
         if not await self._check(ctx, "help"): return
         if query:
@@ -58,7 +61,8 @@ class Utility(commands.Cog):
         await ctx.send(embed=embed)
 
     # 557. commands
-    @commands.command(name="commands")
+    @commands.hybrid_command(name="commands", description="Browse all 600 bot actions with interactive pagination.")
+    @app_commands.describe(page="Page number")
     async def cmd_commands(self, ctx: commands.Context, page: int = 1):
         if not await self._check(ctx, "commands"): return
         pages = []
@@ -77,13 +81,14 @@ class Utility(commands.Cog):
         await ctx.send(embed=pages[cur_page], view=view)
 
     # 558. cmdinfo
-    @commands.command(name="cmdinfo")
+    @commands.hybrid_command(name="cmdinfo", description="Detailed arguments and usage example for a command.")
+    @app_commands.describe(command_name="Name of command")
     async def cmd_cmdinfo(self, ctx: commands.Context, command_name: str):
         if not await self._check(ctx, "cmdinfo"): return
         await self.cmd_help(ctx, query=command_name)
 
     # 559. botinfo
-    @commands.command(name="botinfo")
+    @commands.hybrid_command(name="botinfo", description="Display system and bot performance metrics.")
     async def cmd_botinfo(self, ctx: commands.Context):
         if not await self._check(ctx, "botinfo"): return
         uptime_sec = int(time.time() - self.start_time)
@@ -99,18 +104,18 @@ class Utility(commands.Cog):
         await ctx.send(embed=embed)
 
     # 560. ping
-    @commands.command(name="ping")
+    @commands.hybrid_command(name="ping", description="Check bot latency and Discord API responsiveness.")
     async def cmd_ping(self, ctx: commands.Context):
         if not await self._check(ctx, "ping"): return
         start = time.perf_counter()
         msg = await ctx.send("🏓 Pinging...")
         end = time.perf_counter()
         api_latency = round((end - start) * 1000)
-        ws_latency = round(self.bot.latency * 1000)
+        ws_latency = round(self.bot.latency * 1000) if (self.bot.latency and not math.isnan(self.bot.latency)) else 0
         await msg.edit(content=f"🏓 **Pong!** WebSocket Heartbeat: `{ws_latency}ms` | API Round-trip: `{api_latency}ms`")
 
     # 561. uptime
-    @commands.command(name="uptime")
+    @commands.hybrid_command(name="uptime", description="Check bot process uptime.")
     async def cmd_uptime(self, ctx: commands.Context):
         if not await self._check(ctx, "uptime"): return
         sec = int(time.time() - self.start_time)
@@ -120,16 +125,22 @@ class Utility(commands.Cog):
         await ctx.send(f"⏱️ Bot process uptime: `{hours}h {mins}m {seconds}s` continuous.")
 
     # 562. botstats
-    @commands.command(name="botstats")
+    @commands.hybrid_command(name="botstats", description="Check bot system CPU and memory statistics.")
     async def cmd_botstats(self, ctx: commands.Context):
         if not await self._check(ctx, "botstats"): return
-        import psutil
-        process = psutil.Process()
-        mem_mb = process.memory_info().rss / (1024 * 1024)
-        cpu = process.cpu_percent()
+        try:
+            import psutil
+            process = psutil.Process()
+            mem_mb = process.memory_info().rss / (1024 * 1024)
+            cpu = process.cpu_percent()
+            mem_str = f"`{mem_mb:.1f} MB`"
+            cpu_str = f"`{cpu:.1f}%`"
+        except (ImportError, Exception):
+            mem_str = "`N/A`"
+            cpu_str = "`N/A`"
         embed = discord.Embed(title="📊 Bot Runtime Statistics", color=discord.Color.blue())
-        embed.add_field(name="Memory (RSS)", value=f"`{mem_mb:.1f} MB`")
-        embed.add_field(name="CPU Usage", value=f"`{cpu:.1f}%`")
+        embed.add_field(name="Memory (RSS)", value=mem_str)
+        embed.add_field(name="CPU Usage", value=cpu_str)
         embed.add_field(name="Total Users", value=f"`{sum(g.member_count for g in self.bot.guilds):,}`")
         embed.add_field(name="Channels", value=f"`{sum(len(g.channels) for g in self.bot.guilds):,}`")
         await ctx.send(embed=embed)

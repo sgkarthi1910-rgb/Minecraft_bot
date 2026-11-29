@@ -21,15 +21,28 @@ from bot.core.scheduler import TaskScheduler
 
 logger = setup_logging()
 
-async def get_prefix(bot: commands.Bot, message: discord.Message) -> str:
-    """Dynamically fetch guild custom prefix with fallback."""
-    if not message.guild:
-        return DEFAULT_PREFIX
-    try:
-        settings = await db.get_guild_settings(message.guild.id)
-        return settings.get("prefix") or DEFAULT_PREFIX
-    except Exception:
-        return DEFAULT_PREFIX
+async def get_prefix(bot: commands.Bot, message: discord.Message):
+    """
+    Dynamically fetch prefixes supporting:
+    - Guild custom prefix (if configured)
+    - Default prefix ('!' and '$')
+    - Bot mentions (@Bot <command>)
+    """
+    prefixes = [DEFAULT_PREFIX]
+    for p in ["!", "$"]:
+        if p not in prefixes:
+            prefixes.append(p)
+
+    if message.guild:
+        try:
+            settings = await db.get_guild_settings(message.guild.id)
+            gp = settings.get("prefix")
+            if gp and gp not in prefixes:
+                prefixes.insert(0, gp)
+        except Exception:
+            pass
+
+    return commands.when_mentioned_or(*prefixes)(bot, message)
 
 intents = discord.Intents.default()
 intents.message_content = True
@@ -82,9 +95,47 @@ async def on_ready():
     # Set initial presence
     await bot.change_presence(
         status=discord.Status.online,
-        activity=discord.Game(name=f"Minecraft SMP | {DEFAULT_PREFIX}help")
+        activity=discord.Game(name=f"node2.vyroxsmp.online | !ip | !help")
     )
     logger.info("Bot is ready and operational.")
+
+@bot.event
+async def on_message(message: discord.Message):
+    """Process message events, bot mentions, and command dispatch."""
+    if message.author.bot:
+        return
+
+    # Quick response if bot is mentioned directly
+    if bot.user and bot.user.mentioned_in(message) and not message.mention_everyone:
+        content_stripped = message.content.strip()
+        if content_stripped in [f"<@{bot.user.id}>", f"<@!{bot.user.id}>"]:
+            prefix = DEFAULT_PREFIX
+            if message.guild:
+                try:
+                    settings = await db.get_guild_settings(message.guild.id)
+                    prefix = settings.get("prefix") or DEFAULT_PREFIX
+                except Exception:
+                    pass
+            embed = discord.Embed(
+                title="⛏️ Minecraft Discord Bot",
+                description=f"Hello {message.author.mention}! My prefix here is `{prefix}` (or `!` / `$`).\nType `{prefix}help` or browse `/help` / `/catalog` for all 600 commands.",
+                color=discord.Color.green()
+            )
+            await message.channel.send(embed=embed)
+            return
+
+    await bot.process_commands(message)
+
+@bot.event
+async def on_command(ctx: commands.Context):
+    """Log incoming command invocation."""
+    location = ctx.guild.name if ctx.guild else "Direct Message"
+    logger.info(f"Command '{ctx.command.qualified_name}' executed by {ctx.author} (ID: {ctx.author.id}) in {location}")
+
+@bot.event
+async def on_command_completion(ctx: commands.Context):
+    """Log command completion."""
+    logger.info(f"Command '{ctx.command.qualified_name}' completed successfully for {ctx.author}")
 
 @bot.event
 async def on_member_join(member: discord.Member):

@@ -382,7 +382,7 @@ class Announcements(commands.Cog):
     @commands.command(name="storeannounce")
     async def cmd_storeannounce(self, ctx: commands.Context, sale_percentage: str, store_url: str):
         if not await self._check(ctx, "storeannounce"): return
-        embed = discord.Embed(title=f"🛍️ SMP STORE SALE - {sale_percentage} OFF!", description=f"Support the server and get ranks/cosmetics at:\n<{store_url}>", color=discord.Color.nitro_pink())
+        embed = discord.Embed(title=f"🛍️ SMP STORE SALE - {sale_percentage} OFF!", description=f"Support the server and get ranks/cosmetics at:\n<{store_url}>", color=discord.Color.magenta())
         await ctx.send(embed=embed)
 
     # 219. streamannounce
